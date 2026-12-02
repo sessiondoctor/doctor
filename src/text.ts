@@ -19,3 +19,9 @@ export const isInstructionFile = (path: string): boolean => {
 }
 
 export const instructionFiles = (files: FileEntry[]): FileEntry[] => files.filter((f) => isInstructionFile(f.path))
+
+// Pure: 1-based line of the first line containing needle, if any.
+export const lineOf = (text: string, needle: string): number | undefined => {
+	const i = splitLines(text).findIndex((l) => l.includes(needle))
+	return i < 0 ? undefined : i + 1
+}

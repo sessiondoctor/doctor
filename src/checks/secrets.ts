@@ -18,6 +18,15 @@ const PLACEHOLDER = /example|your|xxx|changeme|placeholder|dummy|sample|redacted
 // Pure: a generic value must look random, not like a word, path, or placeholder.
 export const looksSecret = (v: string): boolean => /[A-Za-z]/.test(v) && /\d/.test(v) && !PLACEHOLDER.test(v) && !/^(.)\1+$/.test(v) && !/^[\d.]+$/.test(v)
 
+// Pure: the first specific secret pattern found in a string, if any.
+export const matchSecret = (s: string): { id: string; label: string; match: string } | undefined => {
+	for (const k of SPECIFIC) {
+		const m = k.re.exec(s)
+		if (m) return { id: k.id, label: k.label, match: m[0] }
+	}
+	return undefined
+}
+
 const FIX = "Remove the secret from this file, rotate it, and load it from the environment or a secret store."
 
 export const checkSecrets = (files: FileEntry[]): Finding[] => {
