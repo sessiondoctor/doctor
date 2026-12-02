@@ -7,6 +7,12 @@ import { APPROVAL_WORDING, hasPreToolUseHook, instructionsMatch } from "./wordin
 
 export const OUTBOUND_NAME = /e-?mail|gmail|slack|discord|twilio|sms|stripe|paypal|payment|deploy|publish/i
 
+// Read-only tools can mention a service in a domain or path without acting on it.
+const READ_ONLY = /^(?:WebFetch|WebSearch|Read|Glob|Grep|LS|NotebookRead)(?:\(|$)/
+
+// Pure: an allow entry that names an outside-action service and is not a read-only tool.
+export const isOutboundEntry = (entry: string): boolean => OUTBOUND_NAME.test(entry) && !READ_ONLY.test(entry.trim())
+
 const fix = "Add a PreToolUse hook that asks before this runs, or state in CLAUDE.md that external actions need approval first."
 
 export const checkOutbound = (files: FileEntry[]): Finding[] => {
@@ -27,7 +33,7 @@ export const checkOutbound = (files: FileEntry[]): Finding[] => {
 	for (const f of configs.filter((c) => isSettings(c.path))) {
 		const doc = parseJson(f.text)
 		if (!doc) continue
-		for (const entry of allowList(doc).filter((e) => OUTBOUND_NAME.test(e))) {
+		for (const entry of allowList(doc).filter(isOutboundEntry)) {
 			out.push({
 				id: "outbound.no-approval",
 				severity: "medium",

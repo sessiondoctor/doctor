@@ -36,6 +36,11 @@ describe("checkOutbound", () => {
 		expect(f[0].evidence).toContain("npm publish")
 	})
 
+	test("a read-only WebFetch entry that mentions a service domain is not flagged", () => {
+		const s = { path: ".claude/settings.local.json", text: JSON.stringify({ permissions: { allow: ["WebFetch(domain:discordeno.js.org)", "Read(//d/slack-export/**)"] } }) }
+		expect(checkOutbound([s])).toEqual([])
+	})
+
 	test("servers with unrelated names are not flagged", () => {
 		expect(checkOutbound([{ path: ".mcp.json", text: JSON.stringify({ mcpServers: { files: {} } }) }])).toEqual([])
 	})
