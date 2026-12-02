@@ -16,7 +16,7 @@ export const isBroadAllow = (entry: string): boolean => {
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [])
 
-const allowList = (doc: Json): string[] => [...strings(isObject(doc.permissions) ? doc.permissions.allow : undefined), ...strings(doc.allowedTools)]
+export const allowList = (doc: Json): string[] => [...strings(isObject(doc.permissions) ? doc.permissions.allow : undefined), ...strings(doc.allowedTools)]
 
 const BYPASS_MODE = /^bypass/i
 
