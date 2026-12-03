@@ -2,7 +2,7 @@
 
 Run: `bun src/cli.ts D:/projects/<folder> --json`, read-only, 93 folders directly under D:/projects.
 
-Skipped on purpose: every `autoview.com-*` folder and the plain `autoview.com` folder (never read inside). Also skipped: `@` and `hoodwink-doctor` itself.
+Skipped on purpose: folders holding client or private work (never read inside). Also skipped: `@` and `hoodwink-doctor` itself.
 
 Result: no crash, no error on any of the 93 folders. Slowest: taskflow 16 s and meristem 11 s (large trees, few scanned files).
 

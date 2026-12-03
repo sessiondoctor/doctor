@@ -28,7 +28,7 @@ bun src/cli.ts <dir>
 
 ## Dogfood again
 
-Run `bun src/cli.ts D:/projects/<folder> --json` for each folder (never inside any `autoview.com-*` folder), count findings per id, and hand-check each finding against the folder's own files. Results are in DOGFOOD.md.
+Run `bun src/cli.ts D:/projects/<folder> --json` for each folder (never inside folders holding client or private work), count findings per id, and hand-check each finding against the folder's own files. Results are in DOGFOOD.md.
 
 ## Notes
 
