@@ -31,6 +31,12 @@ describe("doctor server over stdio", () => {
 		expect(tools.map((t) => t.name)).toEqual(["doctor"])
 	})
 
+	test("tools/list carries title and read-only annotations", async () => {
+		const { tools } = await client.listTools()
+		expect(tools[0].title).toBe("Agent setup doctor")
+		expect(tools[0].annotations).toEqual({ title: "Agent setup doctor", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
+	})
+
 	test("doctor on a fixture directory returns the report", async () => {
 		const r = await client.callTool({ name: "doctor", arguments: { path: join(root, "proj") } })
 		const parts = textOf(r)

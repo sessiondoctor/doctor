@@ -35,3 +35,12 @@ Run `bun src/cli.ts D:/projects/<folder> --json` for each folder (never inside f
 - bun only. Python is unavailable on this machine.
 - Local only: no registry publish, no runtime network calls.
 - Heredocs that contain some escape sequences failed in the Bash tool here; files were written with the Write tool.
+
+## Package build
+
+```
+bun run build
+bun pm pack --dry-run
+```
+
+See LISTING.md for provisional names, packaging status, and the pre-publish checklist. Never run npm publish or mcp-publisher without the owner.

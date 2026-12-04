@@ -3,6 +3,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod"
 
 import { asciiOnly, formatJson, formatMarkdown, runDoctor } from "./doctor"
+import { NAME, VERSION } from "./identity"
 
 type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean }
 
@@ -17,11 +18,13 @@ export const doctorTool = (path: string): ToolResult => {
 }
 
 export const createServer = (): McpServer => {
-	const server = new McpServer({ name: "hoodwink-doctor", version: "0.1.0" })
+	const server = new McpServer({ name: NAME, version: VERSION })
 	server.registerTool(
 		"doctor",
 		{
-			description: "Scan an agent setup directory for safety gaps (secrets, hidden characters, unpinned MCP servers, wildcard permissions, outbound actions, safe defaults, records). Reads files locally and sends nothing anywhere. The report always lists what was not checked; an empty report is not proof of safety.",
+			title: "Agent setup doctor",
+			description: "Scan a local agent setup folder for safety gaps. Read-only; sends nothing anywhere. The report lists what was not checked; an empty report is not proof of safety.",
+			annotations: { title: "Agent setup doctor", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 			inputSchema: { path: z.string().describe("Absolute or relative path of the directory to scan") },
 		},
 		async ({ path }) => doctorTool(path),
