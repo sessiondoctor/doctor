@@ -1,11 +1,48 @@
 {
-	"name": "hoodwink-doctor",
+	"name": "@tranzium/agent-doctor",
 	"version": "0.1.0",
-	"private": true,
+	"description": "Local MCP server: scans an agent setup folder for seven safety gaps. Reads files, sends nothing.",
 	"type": "module",
+	"bin": {
+		"agent-doctor": "dist/server.js"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"server.json"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/tranzium/hr-doctor.git"
+	},
+	"bugs": {
+		"url": "https://github.com/tranzium/hr-doctor/issues"
+	},
+	"homepage": "https://hr.tranzium.com",
+	"keywords": [
+		"mcp",
+		"security",
+		"audit",
+		"agents",
+		"claude-code",
+		"local",
+		"stdio",
+		"config-scanner",
+		"privacy"
+	],
+	"author": "Tranzium Inc <hello@tranzium.com>",
+	"mcpName": "io.github.tranzium/agent-doctor",
+	"publishConfig": {
+		"access": "public"
+	},
 	"scripts": {
 		"test": "bun test",
-		"typecheck": "bun x tsc --noEmit"
+		"typecheck": "bun x tsc --noEmit",
+		"build": "bun build src/server.ts src/cli.ts --target node --banner \"#!/usr/bin/env node\" --outdir dist",
+		"prepublishOnly": "bun test && bun run build"
 	},
 	"dependencies": {
 		"@modelcontextprotocol/sdk": "^1.32.2",
