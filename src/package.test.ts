@@ -19,7 +19,9 @@ describe("package and registry manifest agree with the identity", () => {
 		expect(Object.keys(pkg.bin)).toEqual([NAME])
 		expect(pkg.mcpName).toBe(`io.github.tranzium/${NAME}`)
 		expect(pkg.private).toBeUndefined()
-		expect(pkg.license).toBeUndefined()
+		expect(pkg.license).toBe("Apache-2.0")
+		expect(existsSync(resolve(repo, "LICENSE"))).toBe(true)
+		expect(pkg.files).toContain("LICENSE")
 		expect(pkg.publishConfig).toEqual({ access: "public" })
 	})
 

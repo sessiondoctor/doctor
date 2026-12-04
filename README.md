@@ -1,10 +1,10 @@
-# agent-doctor
+# Honest Receipt doctor
 
 A local MCP server with one tool, `doctor`. It scans an agent setup directory for safety gaps and returns a report that always says what it did not check.
 
 It reads files on this machine and sends nothing anywhere: no network calls, no LLM, no telemetry. It is not a security guarantee. An empty report is not proof of safety.
 
-Status: pre-release. The npm package is not published yet; until it is, use "From source" below. The name `agent-doctor` is provisional.
+Status: pre-release. The npm package is not published yet; until it is, use "From source" below. The name Honest Receipt is chosen; the trademark search is not done.
 
 ## What it does
 
@@ -17,7 +17,7 @@ Every snippet pins the exact version. Do not remove the version: a launcher with
 Claude Code:
 
 ```
-claude mcp add agent-doctor -- npx -y @tranzium/agent-doctor@0.1.0
+claude mcp add honest-receipt-doctor -- npx -y @tranzium/honest-receipt-doctor@0.1.0
 ```
 
 Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), or any client that uses `mcpServers`:
@@ -25,9 +25,9 @@ Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), or a
 ```json
 {
 	"mcpServers": {
-		"agent-doctor": {
+		"honest-receipt-doctor": {
 			"command": "npx",
-			"args": ["-y", "@tranzium/agent-doctor@0.1.0"]
+			"args": ["-y", "@tranzium/honest-receipt-doctor@0.1.0"]
 		}
 	}
 }
@@ -38,10 +38,10 @@ VS Code (`.vscode/mcp.json`):
 ```json
 {
 	"servers": {
-		"agent-doctor": {
+		"honest-receipt-doctor": {
 			"type": "stdio",
 			"command": "npx",
-			"args": ["-y", "@tranzium/agent-doctor@0.1.0"]
+			"args": ["-y", "@tranzium/honest-receipt-doctor@0.1.0"]
 		}
 	}
 }
@@ -62,7 +62,7 @@ Add this to `.mcp.json` in the project that should use it (change the path to wh
 ```json
 {
 	"mcpServers": {
-		"agent-doctor": {
+		"honest-receipt-doctor": {
 			"command": "bun",
 			"args": ["/path/to/hr-doctor/src/server.ts"]
 		}
@@ -84,7 +84,7 @@ Exit code 0 on success, 2 on bad usage or a missing or non-directory path.
 Abbreviated output for a folder with one unpinned MCP server. Not a real project.
 
 ```
-# MCP Doctor report
+# Honest Receipt doctor report
 
 Scanned: /work/example
 Files read: 2
@@ -144,6 +144,10 @@ A report with no findings means these checks found nothing. It does not mean the
 - Reads only the folder you give it, and only the files listed above.
 - Secrets in the report are redacted: only the first 4 characters and the length are printed.
 - Nothing is written to disk.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
 
 ## Security contact
 

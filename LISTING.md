@@ -2,23 +2,22 @@
 
 Prepared for directory listings. Nothing is published. Branch: feature/listing-metadata. Source research: D:/projects/hoodwink.ai/reports/mcp-directory-listing-research.md (sections cited as "research").
 
-## Provisional until the name is decided
+## Identifiers (name chosen: Honest Receipt; trademark search not done)
 
-Every identifier below carries the provisional name. A rename is one code file (`src/identity.ts`, constant `NAME`) plus the text files in this list. `src/package.test.ts` fails when `package.json`, `server.json`, and `src/identity.ts` disagree, so a half rename is caught.
+The product name Honest Receipt (H.R. initials, matching hr-doctor, hr-intake and hr.tranzium.com) is chosen. The trademark search is not done. If the name ever changes, the change is one code file (`src/identity.ts`, constant `NAME`) plus the text files in this list. `src/package.test.ts` fails when `package.json`, `server.json`, and `src/identity.ts` disagree, so a half rename is caught.
 
 | Identifier | Value | Where |
 |---|---|---|
-| Product and bin name | agent-doctor | `src/identity.ts` (NAME), `package.json` bin, README |
-| npm package | @tranzium/agent-doctor | `package.json` name, `server.json` packages[0].identifier, README snippets, tests |
-| MCP registry name | io.github.tranzium/agent-doctor | `package.json` mcpName, `server.json` name |
-| Server name reported over MCP | agent-doctor | `src/identity.ts` (NAME) |
-| Display titles | "Agent setup doctor" (tool), "Agent Doctor" (registry) | `src/server.ts`, `server.json` |
-| npm scope @tranzium | UNCONFIRMED | owner confirms the scope exists and is owned; the npm search API for the scope returned zero results (inconclusive); package name @tranzium/agent-doctor returned 404 (free) |
-| Repository URL | https://github.com/tranzium/hr-doctor | `package.json`, `server.json`; the repo name `hr-doctor` may also change |
+| Product and bin name | honest-receipt-doctor | `src/identity.ts` (NAME), `package.json` bin, README |
+| npm package | @tranzium/honest-receipt-doctor | `package.json` name, `server.json` packages[0].identifier, README snippets, tests |
+| MCP registry name | io.github.tranzium/honest-receipt-doctor | `package.json` mcpName, `server.json` name |
+| Server name reported over MCP | honest-receipt-doctor | `src/identity.ts` (NAME) |
+| Display titles | "Agent setup doctor" (tool), "Honest Receipt doctor" (registry), report heading "Honest Receipt doctor report" | `src/server.ts`, `server.json`, `src/identity.ts` (PRODUCT) |
+| npm scope @tranzium (umbrella; scopes are one level, so products are @tranzium/<product>) | UNCONFIRMED | owner confirms the scope exists and is owned; the npm search API for the scope returned zero results (inconclusive); package name @tranzium/honest-receipt-doctor returned 404 (free) |
+| Repository URL | https://github.com/tranzium/hr-doctor | `package.json`, `server.json`; the repo name `hr-doctor` is kept |
 | Homepage | https://hr.tranzium.com | `package.json`, `server.json` websiteUrl; confirm it is live |
-| Report heading "MCP Doctor report" | existing text, not renamed | report formatter in `src/`; decide with the name |
 
-Rename steps: change `NAME` in `src/identity.ts`; search the repo for the old name (`package.json`, `server.json`, `README.md`, `LISTING.md`; test expectations derive from NAME); run `bun test`.
+Rename steps if ever needed: change `PRODUCT` and `NAME` in `src/identity.ts`; search the repo for the old name (`package.json`, `server.json`, `README.md`, `LISTING.md`; test expectations derive from NAME); run `bun test`.
 
 ## Packaging status
 
@@ -30,31 +29,26 @@ Rename steps: change `NAME` in `src/identity.ts`; search the repo for the old na
 - engines: `"node": ">=18"` is the floor in the installed MCP SDK (1.32.2) package.json. The floor the bundle itself needs was not tested. TODO: confirm on Node 18 and Node 20 and raise `engines` if the bundle needs more.
 - `dependencies` still lists the SDK and zod although the bundle inlines them (research: harmless, npx downloads them for nothing). Left as is; move to devDependencies after a clean-machine test.
 - bin points at the server (`dist/server.js`). `dist/cli.js` ships but has no bin; add a second bin if wanted.
-- Package contents (`bun pm pack --dry-run`): `package.json`, `README.md`, `dist/cli.js`, `dist/server.js`, `server.json`. 5 files, 0.78 MB unpacked. `DOGFOOD.md`, `do-it-again.md`, `src/`, tests, fixtures do not ship (files whitelist). A LICENSE file is added to `files` in the license steps below.
+- Package contents (`bun pm pack --dry-run`): `package.json`, `LICENSE`, `README.md`, `dist/cli.js`, `dist/server.js`, `server.json`. 6 files. `DOGFOOD.md`, `do-it-again.md`, `src/`, tests, fixtures do not ship (files whitelist).
 - Registry manifest: `server.json` checked offline against the schema fetched from https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json (required fields, max lengths, name pattern, no extra fields). Not a full JSON Schema run (no validator installed; bun only). Description is 96 characters (limit 100). `runtimeHint` "npx" is in the schema examples. No environment variables or arguments are needed, so none are declared.
 - Not done: npm provenance, SHA-256 of the tarball for release notes (compute after the real pack).
 
-## License: steps to apply Apache-2.0 on approval
+## License: Apache-2.0 (applied)
 
-Not applied. No LICENSE file and no license field exist yet.
+Applied: `LICENSE` is the unmodified canonical Apache License 2.0 text (no appendix boilerplate filled in, no headers added to source files). Copyright holder for any future NOTICE: Tranzium Inc, 2026. Done: `package.json` `"license": "Apache-2.0"` and `LICENSE` in `files`; README `## License` section; `src/package.test.ts` asserts the license field and the file. `server.json` needs nothing (the registry schema has no license field). Remaining optional items:
 
-1. Add `LICENSE` at the repo root with the unmodified Apache License 2.0 text from https://www.apache.org/licenses/LICENSE-2.0.txt. Copyright line for the appendix, if used: `Copyright 2026 Tranzium Inc`.
-2. `package.json`: add `"license": "Apache-2.0"` and add `"LICENSE"` to `files`.
-3. `src/package.test.ts`: the test "package.json" currently asserts `pkg.license` is undefined; change it to `"Apache-2.0"` and add a check that the `LICENSE` file exists.
-4. `server.json`: nothing. The registry schema has no license field (ServerDetail properties: $schema, _meta, description, icons, name, packages, remotes, repository, title, version, websiteUrl).
-5. README: add a `## License` section linking `LICENSE`. Optional badge line: `[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)`.
-6. Optional NOTICE file (Apache-2.0 allows one; not required).
-7. Check dependency licenses first (the SDK is MIT per its package.json; zod, bun-types, typescript not checked). Only the SDK and zod are inlined in the shipped bundle.
-8. Commit as its own change; re-run the tests; this changes package contents, so it must land before the first publish.
+- README badge line (optional): `[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)`.
+- Optional NOTICE file (Apache-2.0 allows one; not required).
+- Check dependency licenses (the SDK is MIT per its package.json; zod, bun-types, typescript not checked). Only the SDK and zod are inlined in the shipped bundle.
 
 ## Listing copy
 
-Check wording before the first publish: registry metadata is immutable per version. Name-dependent values use the provisional name above.
+Check wording before the first publish: registry metadata is immutable per version.
 
 - Short description (96 characters, limit 100): `Local MCP server: scans an agent setup folder for seven safety gaps. Reads files, sends nothing.`
 - Long description:
 
-> agent-doctor is a local stdio MCP server with one tool, `doctor(path)`. It reads the instruction, MCP config, settings, hook and script files in a folder on your machine and returns a report of findings in seven areas: secrets, hidden Unicode characters, MCP server launch problems (unpinned, plain http, inline secrets), wildcard permissions and bypass defaults, outbound actions with no approval hook or wording, missing safe-default wording, and missing records wording. It makes no network calls, uses no LLM, and has no telemetry. Every report lists what it did not check, and an empty report is not proof of safety. Three of the seven checks are text matches and report hints, not proof. Version 0.1.0 is early software.
+> honest-receipt-doctor is a local stdio MCP server with one tool, `doctor(path)`. It reads the instruction, MCP config, settings, hook and script files in a folder on your machine and returns a report of findings in seven areas: secrets, hidden Unicode characters, MCP server launch problems (unpinned, plain http, inline secrets), wildcard permissions and bypass defaults, outbound actions with no approval hook or wording, missing safe-default wording, and missing records wording. It makes no network calls, uses no LLM, and has no telemetry. Every report lists what it did not check, and an empty report is not proof of safety. Three of the seven checks are text matches and report hints, not proof. Version 0.1.0 is early software.
 
 - Honest scope text (verbatim near the install snippet):
 
@@ -67,27 +61,27 @@ Check wording before the first publish: registry metadata is immutable per versi
 ```json
 {
 	"mcpServers": {
-		"agent-doctor": {
+		"honest-receipt-doctor": {
 			"command": "npx",
-			"args": ["-y", "@tranzium/agent-doctor@0.1.0"]
+			"args": ["-y", "@tranzium/honest-receipt-doctor@0.1.0"]
 		}
 	}
 }
 ```
 
-- Claude Code: `claude mcp add agent-doctor -- npx -y @tranzium/agent-doctor@0.1.0`
-- bunx variant: `"command": "bunx", "args": ["@tranzium/agent-doctor@0.1.0"]`
+- Claude Code: `claude mcp add honest-receipt-doctor -- npx -y @tranzium/honest-receipt-doctor@0.1.0`
+- bunx variant: `"command": "bunx", "args": ["@tranzium/honest-receipt-doctor@0.1.0"]`
 - Cursor deeplink (valid only after the package is published; format from research source S25, unverified today):
-  `cursor://anysphere.cursor-deeplink/mcp/install?name=agent-doctor&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB0cmFueml1bS9hZ2VudC1kb2N0b3JAMC4xLjAiXX0=`
+  `cursor://anysphere.cursor-deeplink/mcp/install?name=honest-receipt-doctor&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB0cmFueml1bS9ob25lc3QtcmVjZWlwdC1kb2N0b3JAMC4xLjAiXX0=`
 - Tool facts for forms that ask: one tool `doctor`, input `path` (string), read-only, non-destructive, idempotent, closed-world (annotations set in `src/server.ts`). Transport stdio. No auth. No environment variables.
 
 ### Per directory fields
 
-1. Official MCP Registry (priority 1). No form. Needs: published npm package, `server.json` (done), `mcpName` in package.json (done), GitHub login as tranzium. Fields: name `io.github.tranzium/agent-doctor`, description (short, above), repository, version, package entry. Immutable per version.
-2. Glama (priority 2). Form at glama.ai/mcp/servers, "Add MCP Server": repository URL https://github.com/tranzium/hr-doctor, name, short description (above). The repo needs a recognized license (blocked until chosen), a README (done), and `glama.json` in the root (schema contents unverified: fetch the current format from glama.ai before adding; typically maintainer GitHub usernames). Glama builds from a Dockerfile or infers one; no Dockerfile was made. Scans: license, security, health, tool quality; the annotations help the tool score.
+1. Official MCP Registry (priority 1). No form. Needs: published npm package, `server.json` (done), `mcpName` in package.json (done), GitHub login as tranzium. Fields: name `io.github.tranzium/honest-receipt-doctor`, description (short, above), repository, version, package entry. Immutable per version.
+2. Glama (priority 2). Form at glama.ai/mcp/servers, "Add MCP Server": repository URL https://github.com/tranzium/hr-doctor, name, short description (above). The repo needs a recognized license (Apache-2.0, done), a README (done), and `glama.json` in the root (schema contents unverified: fetch the current format from glama.ai before adding; typically maintainer GitHub usernames). Glama builds from a Dockerfile or infers one; no Dockerfile was made. Scans: license, security, health, tool quality; the annotations help the tool score.
 3. awesome-mcp-servers (priority 3, after Glama). Pull request against github.com/punkpeye/awesome-mcp-servers. One line under the Security category, alphabetical, with the legend icons the list uses (copy them from neighbouring entries; not typed here to keep this file ASCII). Line text: `[tranzium/hr-doctor](https://github.com/tranzium/hr-doctor) - Local MCP server that scans an agent setup folder for seven safety gaps. Reads files, sends nothing.`
-   PR title: `Add agent-doctor`. PR body:
-   > Adds agent-doctor: a local stdio MCP server with one read-only tool that scans an agent setup folder for secrets, hidden characters, unpinned MCP servers, wildcard permissions, unapproved outbound actions, and missing safe-default and records wording. No network, no telemetry.
+   PR title: `Add honest-receipt-doctor`. PR body:
+   > Adds honest-receipt-doctor: a local stdio MCP server with one read-only tool that scans an agent setup folder for secrets, hidden characters, unpinned MCP servers, wildcard permissions, unapproved outbound actions, and missing safe-default and records wording. No network, no telemetry.
    >
    > Glama listing: PASTE THE GLAMA SERVER URL OR BADGE HERE
 
@@ -97,20 +91,20 @@ Check wording before the first publish: registry metadata is immutable per versi
 
 ## Pre-publish checklist (in order)
 
-- [ ] License chosen and applied (steps above); Glama and the plugin route need it
-- [ ] npm scope @tranzium confirmed (npm website or `npm access`; owner)
-- [ ] Product name decided; rename done (provisional table above); repo name decided
+- [x] License chosen and applied: Apache-2.0 (Glama and the plugin route need it)
+- [ ] npm scope @tranzium confirmed (npm website or `npm access`; owner) - still open
+- [x] Product name chosen: Honest Receipt (trademark search not done; owner decision whether it blocks publishing)
 - [ ] https://hr.tranzium.com is live (homepage and websiteUrl)
 - [ ] Copy final: description, long description, README. Registry and npm metadata are immutable per version and a fix needs a new version, which is the owner's call
-- [ ] README: remove the "Status: pre-release ... not published yet" line at publish time
+- [ ] README: remove the "Status: pre-release ... not published yet" line at publish time (still open)
 - [ ] `engines` floor confirmed under real Node (see Packaging status); bundle run under Node
-- [ ] Clean tree on main after merge; `bun test` and `bun x tsc --noEmit` pass; `bun run build`; `bun pm pack --dry-run` lists the 5 expected files (6 with LICENSE)
+- [ ] Clean tree on main after merge; `bun test` and `bun x tsc --noEmit` pass; `bun run build`; `bun pm pack --dry-run` lists the 6 expected files
 - [ ] npm login (owner, interactive; 2FA)
 - [ ] Publish the package: `bun publish --access public` (runs `prepublishOnly`; whether bun can attach provenance is unverified). The package must be live on npm before the registry step
 - [ ] Install mcp-publisher (release from github.com/modelcontextprotocol/registry; not installed here)
 - [ ] `mcp-publisher login github` (device flow; GitHub account tranzium owns the `io.github.tranzium/*` namespace)
 - [ ] `mcp-publisher publish` from the repo root (reads `server.json`)
-- [ ] Verify: https://registry.modelcontextprotocol.io/v0.1/servers?search=agent-doctor shows the entry
+- [ ] Verify: https://registry.modelcontextprotocol.io/v0.1/servers?search=honest-receipt-doctor shows the entry
 - [ ] Glama: sign in, "Add MCP Server" with the repo URL and short description; wait for the scan; fix findings; copy the server URL or badge
 - [ ] awesome-mcp-servers: fork, add the line, open the PR with the Glama backlink (text above)
 - [ ] Optional: Anthropic plugin submission, Cursor deeplink on the site, SHA-256 of the tarball in release notes
