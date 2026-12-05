@@ -11,6 +11,8 @@ const repo = resolve(import.meta.dir, "..")
 const readJson = (file: string) => JSON.parse(readFileSync(resolve(repo, file), "utf8"))
 const pkg = readJson("package.json")
 const manifest = readJson("server.json")
+const retiredNames = [/honest[ -]?receipt/i, /hr[.]tranzium[.]com/i]
+const retired = (text: string) => retiredNames.filter((re) => re.test(text)).map(String)
 
 describe("package and registry manifest agree with the identity", () => {
 	test("package.json", () => {
@@ -41,6 +43,10 @@ describe("package and registry manifest agree with the identity", () => {
 		expect(launches.length).toBeGreaterThan(0)
 		for (const l of launches.filter((x) => x.includes("/" + NAME))) expect(l).toBe(`${pkg.name}@${VERSION}`)
 	})
+
+	test("retired names do not appear in shipped files", () => {
+		for (const f of ["package.json", "server.json", "README.md", "LICENSE"]) expect(retired(readFileSync(resolve(repo, f), "utf8")), f).toEqual([])
+	})
 })
 
 describe("built bundle answers MCP over stdio", () => {
@@ -59,6 +65,10 @@ describe("built bundle answers MCP over stdio", () => {
 	test("bundles start with a node shebang", () => {
 		for (const f of ["server.js", "cli.js"]) expect(readFileSync(resolve(repo, "dist", f), "utf8").startsWith("#!/usr/bin/env node")).toBe(true)
 		expect(existsSync(resolve(repo, "dist", "server.js"))).toBe(true)
+	})
+
+	test("retired names do not appear in the built bundle", () => {
+		for (const f of ["server.js", "cli.js"]) expect(retired(readFileSync(resolve(repo, "dist", f), "utf8")), f).toEqual([])
 	})
 
 	test("initialize reports the identity", () => {
