@@ -18,10 +18,10 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/tranzium/hr-doctor.git"
+		"url": "git+https://github.com/sessiondoctor/doctor.git"
 	},
 	"bugs": {
-		"url": "https://github.com/tranzium/hr-doctor/issues"
+		"url": "https://github.com/sessiondoctor/doctor/issues"
 	},
 	"homepage": "https://sessiondoctor.com",
 	"keywords": [

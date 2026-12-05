@@ -11,7 +11,14 @@ const repo = resolve(import.meta.dir, "..")
 const readJson = (file: string) => JSON.parse(readFileSync(resolve(repo, file), "utf8"))
 const pkg = readJson("package.json")
 const manifest = readJson("server.json")
-const retiredNames = [/honest[ -]?receipt/i, /hr[.]tranzium[.]com/i]
+const dash = (...parts: string[]) => parts.join("-")
+const retiredNames = [
+	/honest[ -]?receipt/i,
+	/hr[.]tranzium[.]com/i,
+	new RegExp(dash("hr", "(doctor|intake)"), "i"),
+	new RegExp(dash("hood" + "wink", "(doctor|intake|site)"), "i"),
+	new RegExp("tranzium/" + dash("hr", ""), "i"),
+]
 const retired = (text: string) => retiredNames.filter((re) => re.test(text)).map(String)
 
 describe("package and registry manifest agree with the identity", () => {

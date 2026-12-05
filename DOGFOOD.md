@@ -2,7 +2,7 @@
 
 Run: `bun src/cli.ts D:/projects/<folder> --json`, read-only, 93 folders directly under D:/projects.
 
-Skipped on purpose: folders holding client or private work (never read inside). Also skipped: `@` and `hoodwink-doctor` itself.
+Skipped on purpose: folders holding client or private work (never read inside). Also skipped: `@` and `sessiondoctor-doctor` itself.
 
 Result: no crash, no error on any of the 93 folders. Slowest: taskflow 16 s and meristem 11 s (large trees, few scanned files).
 
@@ -12,9 +12,9 @@ The required set is the four named folders plus six mcp-* folders (mcp-bugle, mc
 
 | folder | files read | secrets | hidden | mcp | perms | outbound | defaults | records | total |
 |---|---|---|---|---|---|---|---|---|---|
-| hoodwink.ai | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| sessiondoctor-api | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | scale-playbook | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| hoodwink-intake | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| sessiondoctor-intake | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | agent-me | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mcp-bugle | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mcp-git | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
