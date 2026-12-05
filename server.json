@@ -1,15 +1,15 @@
 {
 	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-	"name": "io.github.tranzium/honest-receipt-doctor",
-	"title": "Honest Receipt doctor",
+	"name": "io.github.tranzium/sessiondoctor",
+	"title": "SessionDoctor",
 	"description": "Local MCP server: scans an agent setup folder for seven safety gaps. Reads files, sends nothing.",
 	"repository": { "url": "https://github.com/tranzium/hr-doctor", "source": "github" },
-	"websiteUrl": "https://hr.tranzium.com",
+	"websiteUrl": "https://sessiondoctor.com",
 	"version": "0.1.0",
 	"packages": [
 		{
 			"registryType": "npm",
-			"identifier": "@tranzium/honest-receipt-doctor",
+			"identifier": "@tranzium/sessiondoctor",
 			"version": "0.1.0",
 			"runtimeHint": "npx",
 			"transport": { "type": "stdio" }
