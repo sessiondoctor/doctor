@@ -1,6 +1,6 @@
 # LISTING
 
-Prepared for directory listings. Nothing is published. Branch: feature/listing-metadata. Source research: D:/projects/hoodwink.ai/reports/mcp-directory-listing-research.md (sections cited as "research").
+Prepared for directory listings. Nothing is published. Branch: feature/listing-metadata. Source research: D:/projects/sessiondoctor-api/reports/mcp-directory-listing-research.md (sections cited as "research").
 
 ## Identifiers (name chosen: SessionDoctor; trademark search not done)
 
@@ -14,7 +14,7 @@ The product name SessionDoctor is chosen. Domain: sessiondoctor.com. Future host
 | Server name reported over MCP | sessiondoctor | `src/identity.ts` (NAME) |
 | Display titles | "Agent setup doctor" (tool), "SessionDoctor" (registry), report heading "SessionDoctor report" | `src/server.ts`, `server.json`, `src/identity.ts` (PRODUCT) |
 | npm scope @tranzium (umbrella; scopes are one level, so products are @tranzium/<product>) | UNCONFIRMED | owner confirms the scope exists and is owned; the npm search API for the scope returned zero results (inconclusive); availability of the name @tranzium/sessiondoctor on npm is not checked yet (the retired name returned 404) |
-| Repository URL | https://github.com/tranzium/hr-doctor | `package.json`, `server.json`; the GitHub repo name `hr-doctor` is stale after the rename and is kept for now (owner decides whether to rename the repo) |
+| Repository URL | https://github.com/sessiondoctor/doctor | `package.json`, `server.json`; the GitHub repo is sessiondoctor/doctor (org sessiondoctor; sibling repos intake and website) |
 | Homepage | https://sessiondoctor.com | `package.json`, `server.json` websiteUrl; confirm it is live |
 
 Rename steps if ever needed: change `PRODUCT` and `NAME` in `src/identity.ts`; search the repo for the old name (`package.json`, `server.json`, `README.md`, `LISTING.md`; test expectations derive from NAME); run `bun test`.
@@ -78,8 +78,8 @@ Check wording before the first publish: registry metadata is immutable per versi
 ### Per directory fields
 
 1. Official MCP Registry (priority 1). No form. Needs: published npm package, `server.json` (done), `mcpName` in package.json (done), GitHub login as tranzium. Fields: name `io.github.tranzium/sessiondoctor`, description (short, above), repository, version, package entry. Immutable per version.
-2. Glama (priority 2). Form at glama.ai/mcp/servers, "Add MCP Server": repository URL https://github.com/tranzium/hr-doctor, name, short description (above). The repo needs a recognized license (Apache-2.0, done), a README (done), and `glama.json` in the root (schema contents unverified: fetch the current format from glama.ai before adding; typically maintainer GitHub usernames). Glama builds from a Dockerfile or infers one; no Dockerfile was made. Scans: license, security, health, tool quality; the annotations help the tool score.
-3. awesome-mcp-servers (priority 3, after Glama). Pull request against github.com/punkpeye/awesome-mcp-servers. One line under the Security category, alphabetical, with the legend icons the list uses (copy them from neighbouring entries; not typed here to keep this file ASCII). Line text: `[tranzium/hr-doctor](https://github.com/tranzium/hr-doctor) - Local MCP server that scans an agent setup folder for seven safety gaps. Reads files, sends nothing.`
+2. Glama (priority 2). Form at glama.ai/mcp/servers, "Add MCP Server": repository URL https://github.com/sessiondoctor/doctor, name, short description (above). The repo needs a recognized license (Apache-2.0, done), a README (done), and `glama.json` in the root (schema contents unverified: fetch the current format from glama.ai before adding; typically maintainer GitHub usernames). Glama builds from a Dockerfile or infers one; no Dockerfile was made. Scans: license, security, health, tool quality; the annotations help the tool score.
+3. awesome-mcp-servers (priority 3, after Glama). Pull request against github.com/punkpeye/awesome-mcp-servers. One line under the Security category, alphabetical, with the legend icons the list uses (copy them from neighbouring entries; not typed here to keep this file ASCII). Line text: `[sessiondoctor/doctor](https://github.com/sessiondoctor/doctor) - Local MCP server that scans an agent setup folder for seven safety gaps. Reads files, sends nothing.`
    PR title: `Add sessiondoctor`. PR body:
    > Adds sessiondoctor: a local stdio MCP server with one read-only tool that scans an agent setup folder for secrets, hidden characters, unpinned MCP servers, wildcard permissions, unapproved outbound actions, and missing safe-default and records wording. No network, no telemetry.
    >

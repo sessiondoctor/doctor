@@ -52,8 +52,8 @@ Then ask the agent to run the `doctor` tool with a directory path.
 ## From source
 
 ```
-git clone https://github.com/tranzium/hr-doctor
-cd hr-doctor
+git clone https://github.com/sessiondoctor/doctor
+cd doctor
 bun install
 ```
 
@@ -64,7 +64,7 @@ Add this to `.mcp.json` in the project that should use it (change the path to wh
 	"mcpServers": {
 		"sessiondoctor": {
 			"command": "bun",
-			"args": ["/path/to/hr-doctor/src/server.ts"]
+			"args": ["/path/to/doctor/src/server.ts"]
 		}
 	}
 }

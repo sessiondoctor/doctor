@@ -2,14 +2,14 @@
 
 How this repo was built, so it can be rebuilt.
 
-- Plan: D:/projects/hoodwink.ai/docs/superpowers/plans/2026-12-02-mcp-doctor.md
-- Spec: D:/projects/hoodwink.ai/docs/superpowers/specs/2026-12-02-mcp-doctor-design.md
+- Plan: D:/projects/sessiondoctor-api/docs/superpowers/plans/2026-12-02-mcp-doctor.md
+- Spec: D:/projects/sessiondoctor-api/docs/superpowers/specs/2026-12-02-mcp-doctor-design.md
 
 ## Rebuild
 
 ```
-mkdir D:/projects/hoodwink-doctor
-cd D:/projects/hoodwink-doctor
+mkdir D:/projects/sessiondoctor-doctor
+cd D:/projects/sessiondoctor-doctor
 git init -b main
 git checkout -b feature/doctor
 bun add @modelcontextprotocol/sdk zod
@@ -47,9 +47,9 @@ See LISTING.md for provisional names, packaging status, and the pre-publish chec
 
 ## Rename to SessionDoctor (feature/rename-sessiondoctor)
 
-Worktree: `git worktree add ../hoodwink-doctor-rename -b feature/rename-sessiondoctor main`, then `bun install`.
+Worktree: `git worktree add ../sessiondoctor-doctor-rename -b feature/rename-sessiondoctor main`, then `bun install`.
 
-Steps: replace the old names in `src/identity.ts`, `src/doctor.ts` (report heading is `# SessionDoctor report`), `src/doctor.test.ts`, `package.json`, `server.json`, `README.md`, `LISTING.md`; homepage is https://sessiondoctor.com; repo URLs unchanged. `src/package.test.ts` gained tests that fail when "Honest Receipt", "honest-receipt" or "hr.tranzium.com" appear in package.json, server.json, README.md, LICENSE, or the built `dist/server.js` and `dist/cli.js`.
+Steps: replace the old names in `src/identity.ts`, `src/doctor.ts` (report heading is `# SessionDoctor report`), `src/doctor.test.ts`, `package.json`, `server.json`, `README.md`, `LISTING.md`; homepage is https://sessiondoctor.com; repo URLs at that time unchanged (see the folder rename section below). `src/package.test.ts` gained tests that fail when "Honest Receipt", "honest-receipt" or "hr.tranzium.com" appear in package.json, server.json, README.md, LICENSE, or the built `dist/server.js` and `dist/cli.js`.
 
 Ran and result:
 
@@ -60,4 +60,12 @@ bun run build            dist/server.js and dist/cli.js
 bun pm pack --dry-run    6 files: package.json, LICENSE, README.md, dist/cli.js, dist/server.js, server.json
 ```
 
-Search for leftovers: `git grep -i -E "honest.?receipt|hr\.tranzium|hr-doctor"`. Only the GitHub repo URLs (`hr-doctor`) survive; the repo name is stale and the remote is unchanged.
+Search for leftovers: `git grep -i -E "honest.?receipt|hr[.]tranzium"`. None survive.
+
+## Folder and repo rename (feature/folder-rename)
+
+Worktree: `git worktree add ../sessiondoctor-doctor-names -b feature/folder-rename main`.
+
+Current names: local folders sessiondoctor-doctor, sessiondoctor-intake, sessiondoctor-website, sessiondoctor-api (control plane). GitHub org sessiondoctor, repos doctor, intake, website. Clone: `git clone https://github.com/sessiondoctor/doctor`, then `cd doctor`.
+
+Steps: replaced the old repo and folder names in package.json, server.json, README.md, LISTING.md, DOGFOOD.md, do-it-again.md, bun.lock. `src/package.test.ts` now also fails when the old repo or folder names appear in package.json, server.json, README.md, LICENSE, or the built bundles (patterns are assembled from parts so the test file does not trip itself).
