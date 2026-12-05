@@ -1,11 +1,11 @@
 {
-	"name": "@tranzium/honest-receipt-doctor",
+	"name": "@tranzium/sessiondoctor",
 	"version": "0.1.0",
 	"license": "Apache-2.0",
 	"description": "Local MCP server: scans an agent setup folder for seven safety gaps. Reads files, sends nothing.",
 	"type": "module",
 	"bin": {
-		"honest-receipt-doctor": "dist/server.js"
+		"sessiondoctor": "dist/server.js"
 	},
 	"files": [
 		"dist",
@@ -23,7 +23,7 @@
 	"bugs": {
 		"url": "https://github.com/tranzium/hr-doctor/issues"
 	},
-	"homepage": "https://hr.tranzium.com",
+	"homepage": "https://sessiondoctor.com",
 	"keywords": [
 		"mcp",
 		"security",
@@ -36,7 +36,7 @@
 		"privacy"
 	],
 	"author": "Tranzium Inc <hello@tranzium.com>",
-	"mcpName": "io.github.tranzium/honest-receipt-doctor",
+	"mcpName": "io.github.tranzium/sessiondoctor",
 	"publishConfig": {
 		"access": "public"
 	},

@@ -118,7 +118,7 @@ describe("runCli", () => {
 		const r = fixture()
 		const md = runCli([r])
 		expect(md.code).toBe(0)
-		expect(md.out).toContain("# Honest Receipt doctor report")
+		expect(md.out).toContain("# SessionDoctor report")
 		const js = runCli([r, "--json"])
 		expect(JSON.parse(js.out).files).toBe(3)
 	})

@@ -44,3 +44,20 @@ bun pm pack --dry-run
 ```
 
 See LISTING.md for provisional names, packaging status, and the pre-publish checklist. Never run npm publish or mcp-publisher without the owner.
+
+## Rename to SessionDoctor (feature/rename-sessiondoctor)
+
+Worktree: `git worktree add ../hoodwink-doctor-rename -b feature/rename-sessiondoctor main`, then `bun install`.
+
+Steps: replace the old names in `src/identity.ts`, `src/doctor.ts` (report heading is `# SessionDoctor report`), `src/doctor.test.ts`, `package.json`, `server.json`, `README.md`, `LISTING.md`; homepage is https://sessiondoctor.com; repo URLs unchanged. `src/package.test.ts` gained tests that fail when "Honest Receipt", "honest-receipt" or "hr.tranzium.com" appear in package.json, server.json, README.md, LICENSE, or the built `dist/server.js` and `dist/cli.js`.
+
+Ran and result:
+
+```
+bun test                 97 pass, 0 fail (includes the MCP stdio initialize and tools/list round trip against dist/server.js)
+bun x tsc --noEmit       clean
+bun run build            dist/server.js and dist/cli.js
+bun pm pack --dry-run    6 files: package.json, LICENSE, README.md, dist/cli.js, dist/server.js, server.json
+```
+
+Search for leftovers: `git grep -i -E "honest.?receipt|hr\.tranzium|hr-doctor"`. Only the GitHub repo URLs (`hr-doctor`) survive; the repo name is stale and the remote is unchanged.

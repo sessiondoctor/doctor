@@ -74,7 +74,7 @@ const TITLES: Record<Severity, string> = { high: "High", medium: "Medium", low: 
 export const formatMarkdown = (r: Report): string => {
 	const L: string[] = []
 	const counts = (["high", "medium", "low", "info"] as Severity[]).map((s) => `${s} ${r.findings.filter((f) => f.severity === s).length}`)
-	L.push(`# ${PRODUCT} doctor report`, "", `Scanned: ${r.root}`, `Files read: ${r.files}`, `Findings: ${r.findings.length} (${counts.join(", ")})`, "")
+	L.push(`# ${PRODUCT} report`, "", `Scanned: ${r.root}`, `Files read: ${r.files}`, `Findings: ${r.findings.length} (${counts.join(", ")})`, "")
 	if (r.findings.length === 0) L.push("No findings.", "")
 	for (const s of ["high", "medium", "low", "info"] as Severity[]) {
 		const group = r.findings.filter((f) => f.severity === s)
