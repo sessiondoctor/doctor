@@ -2,18 +2,18 @@
 
 Prepared for directory listings. Nothing is published. Branch: feature/listing-metadata. Source research: D:/projects/sessiondoctor-api/reports/mcp-directory-listing-research.md (sections cited as "research").
 
-## Identifiers (name chosen: SessionDoctor; trademark search not done)
+## Identifiers (name chosen: SessionDoctor)
 
-The product name SessionDoctor is chosen. Domain: sessiondoctor.com. Future hosted host: mcp.sessiondoctor.com. The old working name Honest Receipt, its host hr.tranzium.com, and its package name are retired; the package was never published. The trademark search is not done. If the name ever changes, the change is one code file (`src/identity.ts`, constants `PRODUCT` and `NAME`) plus the text files in this list. `src/package.test.ts` fails when `package.json`, `server.json`, and `src/identity.ts` disagree, so a half rename is caught. It also fails when the retired names appear in a shipped file.
+The product name SessionDoctor is chosen. Domain: sessiondoctor.com. Future hosted host: mcp.sessiondoctor.com. The old working name Honest Receipt, its host hr.tranzium.com, and its package name are retired; the package was never published. If the name ever changes, the change is one code file (`src/identity.ts`, constants `PRODUCT` and `NAME`) plus the text files in this list. `src/package.test.ts` fails when `package.json`, `server.json`, and `src/identity.ts` disagree, so a half rename is caught. It also fails when the retired names appear in a shipped file.
 
 | Identifier | Value | Where |
 |---|---|---|
 | Product and bin name | sessiondoctor | `src/identity.ts` (NAME), `package.json` bin, README |
-| npm package | @tranzium/sessiondoctor | `package.json` name, `server.json` packages[0].identifier, README snippets, tests |
+| npm package | @sessiondoctor/sessiondoctor | `package.json` name, `server.json` packages[0].identifier, README snippets, tests |
 | MCP registry name | io.github.tranzium/sessiondoctor | `package.json` mcpName, `server.json` name |
 | Server name reported over MCP | sessiondoctor | `src/identity.ts` (NAME) |
 | Display titles | "Agent setup doctor" (tool), "SessionDoctor" (registry), report heading "SessionDoctor report" | `src/server.ts`, `server.json`, `src/identity.ts` (PRODUCT) |
-| npm scope @tranzium (umbrella; scopes are one level, so products are @tranzium/<product>) | UNCONFIRMED | owner confirms the scope exists and is owned; the npm search API for the scope returned zero results (inconclusive); availability of the name @tranzium/sessiondoctor on npm is not checked yet (the retired name returned 404) |
+| npm scope @tranzium (umbrella; scopes are one level, so products are @sessiondoctor/<product>) | UNCONFIRMED | owner confirms the scope exists and is owned; the npm search API for the scope returned zero results (inconclusive); availability of the name @sessiondoctor/sessiondoctor on npm is not checked yet (the retired name returned 404) |
 | Repository URL | https://github.com/sessiondoctor/doctor | `package.json`, `server.json`; the GitHub repo is sessiondoctor/doctor (org sessiondoctor; sibling repos intake and website) |
 | Homepage | https://sessiondoctor.com | `package.json`, `server.json` websiteUrl; confirm it is live |
 
@@ -63,14 +63,14 @@ Check wording before the first publish: registry metadata is immutable per versi
 	"mcpServers": {
 		"sessiondoctor": {
 			"command": "npx",
-			"args": ["-y", "@tranzium/sessiondoctor@0.1.0"]
+			"args": ["-y", "@sessiondoctor/sessiondoctor@0.1.0"]
 		}
 	}
 }
 ```
 
-- Claude Code: `claude mcp add sessiondoctor -- npx -y @tranzium/sessiondoctor@0.1.0`
-- bunx variant: `"command": "bunx", "args": ["@tranzium/sessiondoctor@0.1.0"]`
+- Claude Code: `claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@0.1.0`
+- bunx variant: `"command": "bunx", "args": ["@sessiondoctor/sessiondoctor@0.1.0"]`
 - Cursor deeplink (valid only after the package is published; format from research source S25, unverified today):
   `cursor://anysphere.cursor-deeplink/mcp/install?name=sessiondoctor&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB0cmFueml1bS9zZXNzaW9uZG9jdG9yQDAuMS4wIl19`
 - Tool facts for forms that ask: one tool `doctor`, input `path` (string), read-only, non-destructive, idempotent, closed-world (annotations set in `src/server.ts`). Transport stdio. No auth. No environment variables.
@@ -92,7 +92,7 @@ Check wording before the first publish: registry metadata is immutable per versi
 ## Pre-publish checklist (in order)
 
 - [x] License chosen and applied: Apache-2.0 (Glama and the plugin route need it)
-- [ ] npm scope @tranzium confirmed (npm website or `npm access`; owner) - still open; also confirm @tranzium/sessiondoctor is free on npm
+- [ ] npm scope @tranzium confirmed (npm website or `npm access`; owner) - still open; also confirm @sessiondoctor/sessiondoctor is free on npm
 - [x] Product name chosen: SessionDoctor (trademark search not done; owner decision whether it blocks publishing)
 - [ ] https://sessiondoctor.com is live (homepage and websiteUrl)
 - [ ] Copy final: description, long description, README. Registry and npm metadata are immutable per version and a fix needs a new version, which is the owner's call

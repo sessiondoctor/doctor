@@ -23,7 +23,7 @@ const retired = (text: string) => retiredNames.filter((re) => re.test(text)).map
 
 describe("package and registry manifest agree with the identity", () => {
 	test("package.json", () => {
-		expect(pkg.name).toBe(`@tranzium/${NAME}`)
+		expect(pkg.name).toBe(`@sessiondoctor/${NAME}`)
 		expect(pkg.version).toBe(VERSION)
 		expect(Object.keys(pkg.bin)).toEqual([NAME])
 		expect(pkg.mcpName).toBe(`io.github.tranzium/${NAME}`)
@@ -46,7 +46,7 @@ describe("package and registry manifest agree with the identity", () => {
 
 	test("pinned snippets in the README use the exact version", () => {
 		const readme = readFileSync(resolve(repo, "README.md"), "utf8")
-		const launches = readme.match(/@tranzium\/[a-z-]+(@[^\s"`]*)?/g) ?? []
+		const launches = readme.match(/@sessiondoctor\/[a-z-]+(@[^\s"`]*)?/g) ?? []
 		expect(launches.length).toBeGreaterThan(0)
 		for (const l of launches.filter((x) => x.includes("/" + NAME))) expect(l).toBe(`${pkg.name}@${VERSION}`)
 	})

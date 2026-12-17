@@ -4,7 +4,7 @@ A local MCP server with one tool, `doctor`. It scans an agent setup directory fo
 
 It reads files on this machine and sends nothing anywhere: no network calls, no LLM, no telemetry. It is not a security guarantee. An empty report is not proof of safety.
 
-Status: pre-release. The npm package is not published yet; until it is, use "From source" below. The name SessionDoctor is chosen; the trademark search is not done.
+Status: pre-release.
 
 ## What it does
 
@@ -17,7 +17,7 @@ Every snippet pins the exact version. Do not remove the version: a launcher with
 Claude Code:
 
 ```
-claude mcp add sessiondoctor -- npx -y @tranzium/sessiondoctor@0.1.0
+claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@0.1.0
 ```
 
 Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), or any client that uses `mcpServers`:
@@ -27,7 +27,7 @@ Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), or a
 	"mcpServers": {
 		"sessiondoctor": {
 			"command": "npx",
-			"args": ["-y", "@tranzium/sessiondoctor@0.1.0"]
+			"args": ["-y", "@sessiondoctor/sessiondoctor@0.1.0"]
 		}
 	}
 }
@@ -41,7 +41,7 @@ VS Code (`.vscode/mcp.json`):
 		"sessiondoctor": {
 			"type": "stdio",
 			"command": "npx",
-			"args": ["-y", "@tranzium/sessiondoctor@0.1.0"]
+			"args": ["-y", "@sessiondoctor/sessiondoctor@0.1.0"]
 		}
 	}
 }
@@ -151,7 +151,7 @@ Apache-2.0. See [LICENSE](LICENSE).
 
 ## Security contact
 
-hello@tranzium.com
+hello@sessiondoctor.com
 
 ## Develop
 

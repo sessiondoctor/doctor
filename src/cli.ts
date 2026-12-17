@@ -1,4 +1,5 @@
 import { formatJson, formatMarkdown, runDoctor } from "./doctor"
+import { isMain } from "./is-main"
 
 export const USAGE = "usage: bun src/cli.ts <dir> [--json]"
 
@@ -15,7 +16,7 @@ export const runCli = (argv: string[]): { code: number; out: string; err: string
 	}
 }
 
-if (import.meta.main) {
+if (isMain(import.meta.url, process.argv[1])) {
 	const { code, out, err } = runCli(process.argv.slice(2))
 	process.stdout.write(out)
 	process.stderr.write(err)

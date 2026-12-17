@@ -1,5 +1,5 @@
 {
-	"name": "@tranzium/sessiondoctor",
+	"name": "@sessiondoctor/sessiondoctor",
 	"version": "0.1.0",
 	"license": "Apache-2.0",
 	"description": "Local MCP server: scans an agent setup folder for seven safety gaps. Reads files, sends nothing.",
@@ -35,7 +35,7 @@
 		"config-scanner",
 		"privacy"
 	],
-	"author": "Tranzium Inc <hello@tranzium.com>",
+	"author": "Tranzium Inc <hello@sessiondoctor.com>",
 	"mcpName": "io.github.tranzium/sessiondoctor",
 	"publishConfig": {
 		"access": "public"

@@ -4,6 +4,7 @@ import { z } from "zod"
 
 import { asciiOnly, formatJson, formatMarkdown, runDoctor } from "./doctor"
 import { NAME, VERSION } from "./identity"
+import { isMain } from "./is-main"
 
 type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean }
 
@@ -32,6 +33,6 @@ export const createServer = (): McpServer => {
 	return server
 }
 
-if (import.meta.main) {
+if (isMain(import.meta.url, process.argv[1])) {
 	await createServer().connect(new StdioServerTransport())
 }
