@@ -5,6 +5,7 @@ import { z } from "zod"
 import { asciiOnly, formatJson, formatMarkdown, runDoctor } from "./doctor"
 import { NAME, VERSION } from "./identity"
 import { isMain } from "./is-main"
+import { chooseLaunch, runCli, TERMINAL_HINT } from "./run-cli"
 
 type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean }
 
@@ -34,5 +35,16 @@ export const createServer = (): McpServer => {
 }
 
 if (isMain(import.meta.url, process.argv[1])) {
-	await createServer().connect(new StdioServerTransport())
+	const launch = chooseLaunch(process.argv.slice(2), process.stdin.isTTY === true)
+	if (launch.mode === "report") {
+		const { code, out, err } = runCli(launch.argv)
+		process.stdout.write(out)
+		process.stderr.write(err)
+		process.exitCode = code
+	} else if (launch.mode === "hint") {
+		process.stderr.write(TERMINAL_HINT)
+		process.exitCode = 2
+	} else {
+		await createServer().connect(new StdioServerTransport())
+	}
 }

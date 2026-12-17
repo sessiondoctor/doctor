@@ -4,6 +4,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 
 import { runCli } from "./cli"
+import { chooseLaunch, TERMINAL_HINT } from "./run-cli"
 import { asciiOnly, formatJson, formatMarkdown, NO_FILES, runDoctor, sortFindings } from "./doctor"
 
 const dirs: string[] = []
@@ -129,5 +130,14 @@ describe("runCli", () => {
 		expect(bad.code).toBe(2)
 		expect(bad.err).toContain("path not found")
 		expect(bad.err).not.toContain(" at ")
+	})
+})
+
+describe("package binary launch", () => {
+	test("a folder argument reports, a bare terminal gets the hint, a pipe serves", () => {
+		expect(chooseLaunch(["./x"], true)).toEqual({ mode: "report", argv: ["./x"] })
+		expect(chooseLaunch([], true)).toEqual({ mode: "hint" })
+		expect(chooseLaunch([], false)).toEqual({ mode: "serve" })
+		expect(TERMINAL_HINT).toContain("npx -y @sessiondoctor/sessiondoctor <folder>")
 	})
 })

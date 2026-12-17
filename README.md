@@ -75,6 +75,13 @@ Add this to `.mcp.json` in the project that should use it (change the path to wh
 ```
 bun src/cli.ts <dir>           markdown report
 bun src/cli.ts <dir> --json    JSON report
+
+From the published package, with a folder argument it prints the report and exits. With no arguments in a terminal it prints a short how-to and exits 2; an MCP client on a pipe gets the server.
+
+```
+npx -y @sessiondoctor/sessiondoctor@0.1.0 <dir>           markdown report
+npx -y @sessiondoctor/sessiondoctor@0.1.0 <dir> --json    JSON report
+```
 ```
 
 Exit code 0 on success, 2 on bad usage or a missing or non-directory path.
