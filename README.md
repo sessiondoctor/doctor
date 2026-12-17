@@ -147,7 +147,7 @@ A report with no findings means these checks found nothing. It does not mean the
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+PolyForm Shield 1.0.0. Use it freely, including in a business. Do not use it to build a product that competes with SessionDoctor. See [LICENSE](LICENSE).
 
 ## Security contact
 
