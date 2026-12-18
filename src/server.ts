@@ -1,3 +1,5 @@
+import { createInterface } from "node:readline/promises"
+
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod"
@@ -5,7 +7,18 @@ import { z } from "zod"
 import { asciiOnly, formatJson, formatMarkdown, runDoctor } from "./doctor"
 import { NAME, VERSION } from "./identity"
 import { isMain } from "./is-main"
-import { chooseLaunch, runCli, TERMINAL_HINT } from "./run-cli"
+import { askText, chooseLaunch, isYes, runCli, TERMINAL_HINT } from "./run-cli"
+
+// The one question of a bare terminal run. It writes to stderr so --json output stays clean, and a closed input (Ctrl+D) is a no.
+const ask = (text: string): Promise<string> =>
+	new Promise((resolve) => {
+		const rl = createInterface({ input: process.stdin, output: process.stderr })
+		rl.once("close", () => resolve(""))
+		rl.question(text).then((answer) => {
+			resolve(answer)
+			rl.close()
+		})
+	})
 
 type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean }
 
@@ -41,9 +54,17 @@ if (isMain(import.meta.url, process.argv[1])) {
 		process.stdout.write(out)
 		process.stderr.write(err)
 		process.exitCode = code
-	} else if (launch.mode === "hint") {
-		process.stderr.write(TERMINAL_HINT)
-		process.exitCode = 2
+	} else if (launch.mode === "ask") {
+		const folder = process.cwd()
+		const answer = await ask(askText(folder))
+		if (isYes(answer)) {
+			const { code, out, err } = runCli(launch.json ? [folder, "--json"] : [folder])
+			process.stdout.write(out)
+			process.stderr.write(err)
+			process.exitCode = code
+		} else {
+			process.stderr.write(TERMINAL_HINT)
+		}
 	} else {
 		await createServer().connect(new StdioServerTransport())
 	}

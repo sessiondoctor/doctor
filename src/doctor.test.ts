@@ -4,7 +4,8 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 
 import { runCli } from "./cli"
-import { chooseLaunch, TERMINAL_HINT } from "./run-cli"
+import { VERSION } from "./identity"
+import { askText, chooseLaunch, isYes, TERMINAL_HINT, USAGE } from "./run-cli"
 import { asciiOnly, formatJson, formatMarkdown, NO_FILES, runDoctor, sortFindings } from "./doctor"
 
 const dirs: string[] = []
@@ -134,10 +135,27 @@ describe("runCli", () => {
 })
 
 describe("package binary launch", () => {
-	test("a folder argument reports, a bare terminal gets the hint, a pipe serves", () => {
+	test("a folder argument reports, a bare terminal asks, a pipe serves", () => {
 		expect(chooseLaunch(["./x"], true)).toEqual({ mode: "report", argv: ["./x"] })
-		expect(chooseLaunch([], true)).toEqual({ mode: "hint" })
+		expect(chooseLaunch(["./x", "--json"], false)).toEqual({ mode: "report", argv: ["./x", "--json"] })
+		expect(chooseLaunch([], true)).toEqual({ mode: "ask", json: false })
+		expect(chooseLaunch(["--json"], true)).toEqual({ mode: "ask", json: true })
 		expect(chooseLaunch([], false)).toEqual({ mode: "serve" })
-		expect(TERMINAL_HINT).toContain("npx -y @sessiondoctor/sessiondoctor <folder>")
+		expect(chooseLaunch(["--json"], false)).toEqual({ mode: "report", argv: ["--json"] })
+	})
+
+	test("the question names the folder and only a yes scans", () => {
+		expect(askText("C:\\work\\app")).toContain("C:\\work\\app")
+		expect(askText("x")).toContain("sends nothing anywhere")
+		for (const yes of ["y", "Y", "yes", " Yes \n"]) expect(isYes(yes)).toBe(true)
+		for (const no of ["", "n", "no", "yep", "ye", "\n"]) expect(isYes(no)).toBe(false)
+	})
+
+	test("the hint and usage pin the running version and the clean docs address", () => {
+		expect(TERMINAL_HINT).toContain(`npx -y @sessiondoctor/sessiondoctor@${VERSION} <folder>`)
+		expect(TERMINAL_HINT).toContain(`claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@${VERSION}`)
+		expect(TERMINAL_HINT).toContain("https://sessiondoctor.com/builders/#doctor")
+		expect(TERMINAL_HINT).not.toContain(".html")
+		expect(USAGE).toContain(`@${VERSION} <folder>`)
 	})
 })
