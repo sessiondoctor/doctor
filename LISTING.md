@@ -63,14 +63,14 @@ Check wording before the first publish: registry metadata is immutable per versi
 	"mcpServers": {
 		"sessiondoctor": {
 			"command": "npx",
-			"args": ["-y", "@sessiondoctor/sessiondoctor@0.1.0"]
+			"args": ["-y", "@sessiondoctor/sessiondoctor@0.1.1"]
 		}
 	}
 }
 ```
 
-- Claude Code: `claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@0.1.0`
-- bunx variant: `"command": "bunx", "args": ["@sessiondoctor/sessiondoctor@0.1.0"]`
+- Claude Code: `claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@0.1.1`
+- bunx variant: `"command": "bunx", "args": ["@sessiondoctor/sessiondoctor@0.1.1"]`
 - Cursor deeplink (valid only after the package is published; format from research source S25, unverified today):
   `cursor://anysphere.cursor-deeplink/mcp/install?name=sessiondoctor&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB0cmFueml1bS9zZXNzaW9uZG9jdG9yQDAuMS4wIl19`
 - Tool facts for forms that ask: one tool `doctor`, input `path` (string), read-only, non-destructive, idempotent, closed-world (annotations set in `src/server.ts`). Transport stdio. No auth. No environment variables.
