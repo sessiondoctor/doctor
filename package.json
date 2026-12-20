@@ -43,6 +43,7 @@
 	"scripts": {
 		"test": "bun test",
 		"typecheck": "bun x tsc --noEmit",
+		"bump": "bun scripts/bump.ts",
 		"build": "bun build src/server.ts src/cli.ts --target node --banner \"#!/usr/bin/env node\" --outdir dist",
 		"prepublishOnly": "bun test && bun run build"
 	},

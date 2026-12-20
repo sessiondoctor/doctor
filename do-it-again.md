@@ -87,3 +87,13 @@ Built:
 
 Verify: `bun test`, `bun x tsc --noEmit`, `bun run build`, `bun pm pack --dry-run`, `bun dist/cli.js <folder>` and `--json`.
 Version bump to 0.2.0 is a separate final commit (package.json, server.json twice, src/identity.ts, README.md, LISTING.md).
+
+## Bump the version (one command)
+
+Places and rules live in `scripts/places.ts` (one list: package.json, server.json twice, src/identity.ts, README.md pins, LISTING.md pins). Pins in docs stay on purpose: the doctor flags unpinned launches.
+
+1. Plan: `bun scripts/bump.ts 0.2.1` (dry-run, writes nothing; shows replacements per file).
+2. Apply: `bun scripts/bump.ts 0.2.1 --apply` (or `bun run bump 0.2.1 --apply`). Fails if a place has an unexpected count or the version is not plain x.y.z and greater than the current one.
+3. Verify: `bun test` (`scripts/bump.test.ts` fails when any place disagrees with package.json), `bun x tsc --noEmit`, `bun run build`, `bun pm pack --dry-run` (the scripts folder must not appear).
+4. Commit the bump on its own, then the owner runs `npm publish`.
+5. Site step after the owner publishes: in the website repo, the assistant edits DOCTOR_VERSION in `site.config.ts` and the same value in `test/site.test.ts`, then runs that repo tests and rebuilds.
