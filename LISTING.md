@@ -48,7 +48,7 @@ Check wording before the first publish: registry metadata is immutable per versi
 - Short description (96 characters, limit 100): `Local MCP server: scans an agent setup folder for seven safety gaps. Reads files, sends nothing.`
 - Long description:
 
-> SessionDoctor is a local stdio MCP server with one tool, `doctor(path)`. It reads the instruction, MCP config, settings, hook and script files in a folder on your machine and returns a report of findings in seven areas: secrets, hidden Unicode characters, MCP server launch problems (unpinned, plain http, inline secrets), wildcard permissions and bypass defaults, outbound actions with no approval hook or wording, missing safe-default wording, and missing records wording. It makes no network calls, uses no LLM, and has no telemetry. Every report lists what it did not check, and an empty report is not proof of safety. Three of the seven checks are text matches and report hints, not proof. Version 0.1.0 is early software.
+> SessionDoctor is a local stdio MCP server with one tool, `doctor(path)`. It reads the instruction, MCP config, settings, hook and script files in a folder on your machine and returns a report of findings in seven areas: secrets, hidden Unicode characters, MCP server launch problems (unpinned, plain http, inline secrets), wildcard permissions and bypass defaults, outbound actions with no approval hook or wording, missing safe-default wording, and missing records wording. It makes no network calls, uses no LLM, and has no telemetry. Each report also has a Coverage section that shows ten areas (approvals, spend limits, escalation, records, undo, voice and brand, legal text, customer data, rule changes, handoff) as words found, not found or unclear, with no score, and the `--json` output has the same data in a `gaps` field. Every report lists what it did not check, and an empty report is not proof of safety. Three of the seven checks are text matches and report hints, not proof. Version 0.1.0 is early software.
 
 - Honest scope text (verbatim near the install snippet):
 
@@ -63,14 +63,14 @@ Check wording before the first publish: registry metadata is immutable per versi
 	"mcpServers": {
 		"sessiondoctor": {
 			"command": "npx",
-			"args": ["-y", "@sessiondoctor/sessiondoctor@0.1.2"]
+			"args": ["-y", "@sessiondoctor/sessiondoctor@0.2.0"]
 		}
 	}
 }
 ```
 
-- Claude Code: `claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@0.1.2`
-- bunx variant: `"command": "bunx", "args": ["@sessiondoctor/sessiondoctor@0.1.2"]`
+- Claude Code: `claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@0.2.0`
+- bunx variant: `"command": "bunx", "args": ["@sessiondoctor/sessiondoctor@0.2.0"]`
 - Cursor deeplink (valid only after the package is published; format from research source S25, unverified today):
   `cursor://anysphere.cursor-deeplink/mcp/install?name=sessiondoctor&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB0cmFueml1bS9zZXNzaW9uZG9jdG9yQDAuMS4wIl19`
 - Tool facts for forms that ask: one tool `doctor`, input `path` (string), read-only, non-destructive, idempotent, closed-world (annotations set in `src/server.ts`). Transport stdio. No auth. No environment variables.

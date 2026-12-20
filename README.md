@@ -8,7 +8,7 @@ Status: pre-release.
 
 ## What it does
 
-Reads the instruction, MCP config, settings, hook, and script files in a folder you point it at, and reports findings in seven areas: secrets, hidden Unicode characters, MCP server launch problems, wildcard permissions and bypass modes, outbound actions with no approval, missing safe-default wording, and missing records wording. See "What is checked" for the exact ids.
+Reads the instruction, MCP config, settings, hook, and script files in a folder you point it at, and reports findings in seven areas: secrets, hidden Unicode characters, MCP server launch problems, wildcard permissions and bypass modes, outbound actions with no approval, missing safe-default wording, and missing records wording. See "What is checked" for the exact ids. The report then adds a Coverage section: ten areas (approvals, spend limits, escalation, records, undo, voice and brand, legal text, customer data, rule changes, handoff) shown as words found, not found or unclear, with the file and line when words are found. It is a text match with no score, and each open area has a printed link to the interview at https://sessiondoctor.com/interview/ that carries only area ids. `--json` has the same data in a `gaps` field.
 
 ## Install
 
@@ -17,7 +17,7 @@ Every snippet pins the exact version. Do not remove the version: a launcher with
 Claude Code:
 
 ```
-claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@0.1.2
+claude mcp add sessiondoctor -- npx -y @sessiondoctor/sessiondoctor@0.2.0
 ```
 
 Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), or any client that uses `mcpServers`:
@@ -27,7 +27,7 @@ Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), or a
 	"mcpServers": {
 		"sessiondoctor": {
 			"command": "npx",
-			"args": ["-y", "@sessiondoctor/sessiondoctor@0.1.2"]
+			"args": ["-y", "@sessiondoctor/sessiondoctor@0.2.0"]
 		}
 	}
 }
@@ -41,7 +41,7 @@ VS Code (`.vscode/mcp.json`):
 		"sessiondoctor": {
 			"type": "stdio",
 			"command": "npx",
-			"args": ["-y", "@sessiondoctor/sessiondoctor@0.1.2"]
+			"args": ["-y", "@sessiondoctor/sessiondoctor@0.2.0"]
 		}
 	}
 }
@@ -80,8 +80,8 @@ bun src/cli.ts <dir> --json    JSON report
 From the published package, with a folder argument it prints the report and exits. With no folder in a terminal it asks "Scan this folder?" and shows the current folder; answer y to scan it, anything else prints a short how-to and exits 0. An MCP client on a pipe gets the server.
 
 ```
-npx -y @sessiondoctor/sessiondoctor@0.1.2 <dir>           markdown report
-npx -y @sessiondoctor/sessiondoctor@0.1.2 <dir> --json    JSON report
+npx -y @sessiondoctor/sessiondoctor@0.2.0 <dir>           markdown report
+npx -y @sessiondoctor/sessiondoctor@0.2.0 <dir> --json    JSON report
 ```
 
 Exit code 0 on success, 2 on bad usage or a missing or non-directory path.
