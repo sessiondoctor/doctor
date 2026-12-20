@@ -69,3 +69,21 @@ Worktree: `git worktree add ../sessiondoctor-doctor-names -b feature/folder-rena
 Current names: local folders sessiondoctor-doctor, sessiondoctor-intake, sessiondoctor-website, sessiondoctor-api (control plane). GitHub org sessiondoctor, repos doctor, intake, website. Clone: `git clone https://github.com/sessiondoctor/doctor`, then `cd doctor`.
 
 Steps: replaced the old repo and folder names in package.json, server.json, README.md, LISTING.md, DOGFOOD.md, do-it-again.md, bun.lock. `src/package.test.ts` now also fails when the old repo or folder names appear in package.json, server.json, README.md, LICENSE, or the built bundles (patterns are assembled from parts so the test file does not trip itself).
+
+## Gap review: Coverage section (feature/gap-review)
+
+Spec: sessiondoctor-website/docs/superpowers/specs/2026-12-20-doctor-gap-review-design.md.
+
+Worktree: `git worktree add ../sessiondoctor-doctor-gaps -b feature/gap-review main`, then `bun install`.
+
+Built:
+- `src/coverage.ts`: pure rule table AREAS (one row per area: id, question, strong words, weak words, packs, optional signal and contradiction), assess, reviewCoverage, interviewLink, coverageLines. Adding an area is adding a row.
+- Statuses: found (strong words, or a hook or settings signal), unclear (weak words only, a contradiction, or rule files writable by the agent), not found. Only instruction files are read for words. Lines are cut at 2000 characters before matching.
+- rule_changes reads settings: a deny entry for Edit or Write on the rules files is found, a broad Write or Edit allow with no such deny is unclear, else words.
+- `src/doctor.ts`: Report.gaps, a Coverage section after the findings and before Checked. `src/identity.ts`: SITE_URL and INTERVIEW_URL.
+- Interview links carry only gap ids from the table and a pack id when the area maps to exactly one pack. No area maps to exactly one pack today, so no pack is sent yet.
+- `--json` and the MCP tool result gain `gaps` ({ reviewed, items, link }); other fields and exit codes are unchanged.
+- `src/coverage.test.ts`: per-status fixtures per area, signals, links, hostile folder, json additivity, determinism.
+
+Verify: `bun test`, `bun x tsc --noEmit`, `bun run build`, `bun pm pack --dry-run`, `bun dist/cli.js <folder>` and `--json`.
+Version bump to 0.2.0 is a separate final commit (package.json, server.json twice, src/identity.ts, README.md, LISTING.md).

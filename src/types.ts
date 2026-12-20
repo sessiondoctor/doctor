@@ -1,3 +1,5 @@
+import type { Coverage } from "./coverage"
+
 export type Severity = "high" | "medium" | "low" | "info"
 
 export type Finding = {
@@ -17,4 +19,5 @@ export type Report = {
 	findings: Finding[]
 	checked: string[]
 	notChecked: string[]
+	gaps: Coverage
 }

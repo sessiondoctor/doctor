@@ -2,3 +2,5 @@
 export const PRODUCT = "SessionDoctor"
 export const NAME = "sessiondoctor"
 export const VERSION = "0.1.2"
+export const SITE_URL = "https://sessiondoctor.com/"
+export const INTERVIEW_URL = "https://sessiondoctor.com/interview/"

@@ -8,6 +8,7 @@ import { checkOutbound } from "./checks/outbound"
 import { checkPermissions } from "./checks/permissions"
 import { checkRecords } from "./checks/records"
 import { checkSecrets } from "./checks/secrets"
+import { coverageLines, reviewCoverage } from "./coverage"
 import { PRODUCT } from "./identity"
 import type { FileEntry, Finding, Report, Severity } from "./types"
 import { collectFiles } from "./walk"
@@ -49,6 +50,7 @@ export const buildReport = (root: string, files: FileEntry[]): Report => ({
 	findings: sortFindings(CHECKS.flatMap((c) => c.run(files))),
 	checked: CHECKS.map((c) => c.name),
 	notChecked: files.length === 0 ? [NO_FILES, ...NOT_CHECKED] : NOT_CHECKED,
+	gaps: reviewCoverage(files),
 })
 
 // Throws an Error with a clear message when the path is missing or is not a directory.
@@ -85,6 +87,7 @@ export const formatMarkdown = (r: Report): string => {
 		}
 		L.push("")
 	}
+	L.push(...coverageLines(r.gaps))
 	L.push("## Checked", "", ...r.checked.map((c) => `- ${c}`), "")
 	L.push("## Not checked", "", ...r.notChecked.map((c) => `- ${c}`), "")
 	L.push("An empty report is not proof of safety. This tool reads files locally, sends nothing anywhere, and checks only what is listed above.")
