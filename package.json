@@ -1,6 +1,6 @@
 {
 	"name": "@sessiondoctor/sessiondoctor",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"license": "PolyForm-Shield-1.0.0",
 	"description": "Local MCP server: scans an agent setup folder for seven safety gaps. Reads files, sends nothing.",
 	"type": "module",

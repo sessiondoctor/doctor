@@ -5,12 +5,12 @@
 	"description": "Local MCP server: scans an agent setup folder for seven safety gaps. Reads files, sends nothing.",
 	"repository": { "url": "https://github.com/sessiondoctor/doctor", "source": "github" },
 	"websiteUrl": "https://sessiondoctor.com",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"packages": [
 		{
 			"registryType": "npm",
 			"identifier": "@sessiondoctor/sessiondoctor",
-			"version": "0.2.1",
+			"version": "0.2.2",
 			"runtimeHint": "npx",
 			"transport": { "type": "stdio" }
 		}
