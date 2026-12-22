@@ -97,3 +97,13 @@ Places and rules live in `scripts/places.ts` (one list: package.json, server.jso
 3. Verify: `bun test` (`scripts/bump.test.ts` fails when any place disagrees with package.json), `bun x tsc --noEmit`, `bun run build`, `bun pm pack --dry-run` (the scripts folder must not appear).
 4. Commit the bump on its own, then the owner runs `npm publish`.
 5. Site step after the owner publishes: in the website repo, the assistant edits DOCTOR_VERSION in `site.config.ts` and the same value in `test/site.test.ts`, then runs that repo tests and rebuilds.
+
+## Interview rule fixture (0.2.2)
+
+`src/fixtures/interview-rules.json` holds every rule sentence the interview can write, per gap and pack. `src/coverage.test.ts` asserts each is words found for its gap, so the review loop closes. The doctor has no import from the interview repo; the file is a static copy.
+
+Regenerate when the interview changes its rule wording:
+1. In a scratch folder, write a Bun script that imports (read only) `GAPS_OF` from sessiondoctor-intake/src/packs/gapmap, `PACKS` from src/packs/index, `compileFor` from src/packs/compile and `rulesOf` from src/packs/rulemap.
+2. For each pack, gap and question id in `GAPS_OF`, compile with each option value of the question (blank and a sample value for text and number questions, alone and with the detail answers filled), keep rules whose id is in `rulesOf(pack, question)`.
+3. Dedupe by gap and sentence, collect the packs, write `[{ gap, packs, sentence }]` as JSON with tabs and CRLF.
+4. `bun test`. A sentence that is not found means widen the matching word list in `src/coverage.ts` (stems and phrases, never a copy of the sentence) and add a rewording to the tests.

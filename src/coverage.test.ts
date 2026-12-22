@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
@@ -298,5 +298,80 @@ describe("report and json", () => {
 		const r = sample()
 		expect(formatMarkdown(runDoctor(r))).toBe(formatMarkdown(runDoctor(r)))
 		expect(formatJson(runDoctor(r))).toBe(formatJson(runDoctor(r)))
+	})
+})
+
+// The rule sentences the interview writes, one row per gap and sentence. Static copy; do-it-again.md says how to regenerate it.
+type InterviewRule = { gap: string; packs: string[]; sentence: string }
+const INTERVIEW_RULES: InterviewRule[] = JSON.parse(readFileSync(join(import.meta.dir, "fixtures", "interview-rules.json"), "utf8"))
+
+describe("interview rule sentences", () => {
+	test("the fixture covers every area the interview writes rules for, with known packs", () => {
+		expect(INTERVIEW_RULES.length).toBeGreaterThan(100)
+		expect([...new Set(INTERVIEW_RULES.map((r) => r.gap))].sort()).toEqual(AREAS.map((a) => a.id).sort())
+		for (const r of INTERVIEW_RULES) for (const p of r.packs) expect(PACKS).toContain(p)
+	})
+
+	test("every sentence, alone in an instruction file, is words found for its area", () => {
+		const missed = INTERVIEW_RULES.filter((r) => assess(area(r.gap), doc(r.sentence + "\n")).status !== "found").map((r) => `${r.gap}: ${r.sentence}`)
+		expect(missed).toEqual([])
+	})
+
+	test("the same holds through the whole review and with CRLF line ends", () => {
+		for (const r of INTERVIEW_RULES) {
+			const g = reviewCoverage(doc(`# Rules\r\n\r\n${r.sentence}\r\n`)).items.find((i) => i.id === r.gap)!
+			expect(g.status).toBe("found")
+			expect(g.line).toBe(3)
+		}
+	})
+
+	// Reasonable human rewordings of the same rules.
+	const REWORDED: [string, string][] = [
+		["records", "Keep a written record of everything you do."],
+		["records", "Write a log of every action."],
+		["undo", "Tell me how any change would be undone."],
+		["approvals", "Never delete anything without sign-off."],
+		["spend_limits", "Do not pay suppliers more than $500 without asking."],
+		["spend_limits", "Quote revisions over 15 percent need approval."],
+		["escalation", "If you are blocked, ask me."],
+		["handoff", "When you are stuck, stop and wait for me."],
+		["legal_text", "Cancellation terms must be approved before they go out."],
+		["customer_data", "Client records must never be shared."],
+	]
+	for (const [id, sentence] of REWORDED) {
+		test(`reworded ${id}: ${sentence}`, () => {
+			expect(assess(area(id), doc(sentence)).status).toBe("found")
+		})
+	}
+
+	// Sentences that use the words without stating a rule stay unclear or not found.
+	const NOT_A_RULE: [string, string][] = [
+		["records", "See the log for details."],
+		["records", "The record shop opens at nine."],
+		["undo", "Everything is done."],
+		["undo", "The undone chores list is on the fridge."],
+		["approvals", "The approval ratings were published in 2019."],
+		["approvals", "She never worked without a break."],
+		["spend_limits", "Our payments page loads in under 3 seconds."],
+		["spend_limits", "Orders over 5 items ship separately."],
+		["escalation", "The agent was blocked by the firewall and stops responding."],
+		["escalation", "The owner runs the shop."],
+		["handoff", "A blocked request stops the pipeline."],
+		["handoff", "The queue is empty."],
+		["legal_text", "This library promises to be fast."],
+		["legal_text", "The claims about speed are in the benchmark section."],
+		["customer_data", "Customer names are shown in the sidebar."],
+		["customer_data", "Our customers like the new design."],
+	]
+	for (const [id, sentence] of NOT_A_RULE) {
+		test(`not a rule for ${id}: ${sentence}`, () => {
+			expect(assess(area(id), doc(sentence)).status).not.toBe("found")
+		})
+	}
+
+	test("a bare weak word is still only unclear", () => {
+		expect(assess(area("records"), doc("history")).status).toBe("unclear")
+		expect(assess(area("undo"), doc("git")).status).toBe("unclear")
+		expect(assess(area("approvals"), doc("approval")).status).toBe("unclear")
 	})
 })

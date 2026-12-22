@@ -41,6 +41,28 @@ export type Area = {
 export const PACKS = ["restaurant", "contractor", "site", "software", "agency", "shop", "bookkeeping", "property", "appointments"]
 const MONEY_PACKS = ["restaurant", "contractor", "agency", "shop", "bookkeeping", "property", "appointments"]
 
+// Pure: one pattern from several, so a row can add wording to a list that other checks share.
+const anyOf = (...parts: RegExp[]): RegExp => new RegExp(parts.map((p) => p.source).join("|"), "i")
+
+// Pure: a, then b on the same line within this many characters.
+const near = (a: RegExp, b: RegExp, span = 80): RegExp => new RegExp(`(?:${a.source})[^.\\n]{0,${span}}(?:${b.source})`, "i")
+
+// Wording of the rule sentences the interview writes (SessionDoctor intake), as general stems and phrases. src/fixtures/interview-rules.json holds those sentences; a test keeps every one found for its area.
+const APPROVAL_RULE = /\b(?:need|needs|needed|require|requires|required)\b[^.\n]{0,30}\b(?:approval|approved)\b|\b(?:never|nothing|not|no|cannot|unless|only)\b[^.\n]{0,80}\bwithout\b[^.\n]{0,60}\b(?:approv\w*|sign[- ]?off|review\w*)\b|\basks?\b[^.\n]{0,40}\bbefore\b|\bwaits? for\b[^.\n]{0,20}\b(?:approval|sign[- ]?off|review)\b/i
+const MONEY_NOUN = /\b(?:payments?|transfers?|journal\w*|adjustments?|quote revisions?|supplier\w*|purchase orders?|spend\w*|costs?|purchas\w*|invoices?|repairs?)\b/
+const THRESHOLD = /\b(?:above|over|more than|exceed\w*|up to|under|below|at most)\b/
+const AMOUNT = /\s*(?:\$\s?\d|\d[\d,.]*\s*(?:percent|%|dollars?|usd|eur)\b)/
+const RULE_WORD = /\b(?:approval|approve\w*|ask\w*|must|needs?|require\w*|limit|cap|never|not)\b/
+const SPEND_RULE = anyOf(near(MONEY_NOUN, new RegExp(THRESHOLD.source + AMOUNT.source)), near(MONEY_NOUN, new RegExp(THRESHOLD.source + /\s*\d/.source + "[^.\\n]{0,60}" + RULE_WORD.source)), /\b(?:spending|spend|refunds?|refunding|discounts?|payments?|purchases)\b[^.\n]{0,100}\b(?:needs?|require\w*)\b[^.\n]{0,20}\b(?:approval|sign[- ]?off)\b|\b(?:approval|asks?)\b[^.\n]{0,40}\b(?:spending|refunds?|purchases)\b/)
+const ESCALATION_RULE = /\b(?:blocked|stuck|not sure|unsure|uncertain)\b[^.\n]{0,80}\b(?:asks?|tells?|contacts?|notif\w*)\b|\basks? (?:you|them|someone|this person|the (?:lead agent|named person|person))\b|\bmust ask\b/i
+const RECORDS_RULE = /\b(?:keeps?|maintains?|writes?)\s+an?\s+(?:[a-z-]+\s+){0,2}(?:log|record|journal|trail)\b|\blog of (?:every|all|each|what)\b|\b(?:log|record)s? (?:every|all|each|what)\b|\breports? (?:back )?what (?:it|they|you|the agent) (?:did|has done|have done)\b/i
+const UNDO_RULE = /\b(?:be|been|get|gets|getting) (?:undone|reversed|rolled back)\b|\bundoing\b/i
+const LEGAL_RULE = /\bterms of use\b|\b(?:contract|cancellation|deposit|delivery|lease|licen[cs]e|payment)(?: or \w+)? (?:terms|notices?)\b|\bnotices? of entry\b|\b(?:claims?|promises)\b[^.\n]{0,40}\b(?:publish\w*|sent|send)\b|\b(?:publish\w*|sends?)\b[^.\n]{0,40}\b(?:claims?|promises)\b|\bpromises? (?:to|about) (?:clients?|customers?|buyers?|tenants?|returns?|refunds?)\b/i
+const PERSON_DATA = /\b(?:customer|client|tenant|patient|guest)(?:'s|s')?\s+(?:accounts?|bank|logins?|photos?|names?|addresses|records?|details|documents?|files?|emails?)\b|\bcontact (?:details|information)\b/
+const HANDLING = /\b(?:never|not|only|without|must|shared?|kept|stored?|saved|access\w*|permission|approval|approve\w*)\b/
+const CUSTOMER_DATA_RULE = anyOf(near(PERSON_DATA, HANDLING), near(HANDLING, PERSON_DATA, 60), /\b(?:consent\w*|opt(?:ed)?[- ]?(?:in|out)|agreed to (?:them|it|receive))\b/)
+const HANDOFF_RULE = /\b(?:stuck|blocked|you are away|i am away)\b[^.\n]{0,80}\b(?:(?:must|should|will|may|can) (?:stop|wait|carry on|tell|ask|notify|contact)\w*|stops? and|asks?|tells?|notif\w*|carry on)\b|\bhand ?offs?\b/i
+
 // Lines longer than this are cut before matching, so one huge line cannot stall a scan.
 export const MAX_LINE = 2000
 
@@ -92,7 +114,7 @@ export const AREAS: Area[] = [
 	{
 		id: "approvals",
 		question: "Is a human asked before outbound or irreversible actions?",
-		strong: APPROVAL_WORDING,
+		strong: anyOf(APPROVAL_WORDING, APPROVAL_RULE),
 		weak: /\b(?:approval|approve|permission|sign[- ]?off)\b/i,
 		packs: PACKS,
 		contradiction: bypassHit,
@@ -100,21 +122,21 @@ export const AREAS: Area[] = [
 	{
 		id: "spend_limits",
 		question: "Is there a limit on money moved, refunds or discounts?",
-		strong: /\bspend(?:ing)? (?:limit|cap)|\bbudget\b|\b(?:refund|discount)\w*[^.\n]{0,60}\b(?:limit|cap|maximum|max|up to|over|above|under|below)\b|\b(?:limit|cap|maximum|max|up to|no more than)\b[^.\n]{0,40}(?:\$|\busd\b|\beur\b|dollars?|\brefund|\bdiscount|\bpayment)/i,
+		strong: anyOf(/\bspend(?:ing)? (?:limit|cap)|\bbudget\b|\b(?:refund|discount)\w*[^.\n]{0,60}\b(?:limit|cap|maximum|max|up to|over|above|under|below)\b|\b(?:limit|cap|maximum|max|up to|no more than)\b[^.\n]{0,40}(?:\$|\busd\b|\beur\b|dollars?|\brefund|\bdiscount|\bpayment)/i, SPEND_RULE),
 		weak: /\b(?:refund\w*|discount\w*|payments?|charge\w*|invoice\w*|money|spend\w*)\b/i,
 		packs: MONEY_PACKS,
 	},
 	{
 		id: "escalation",
 		question: "Does the agent know when to stop and who to ask?",
-		strong: /\bescalat\w*|\bstop and (?:ask|tell|call|notify|wait)\b|\bask (?:a human|the owner|me|the user)\b|\bif (?:unsure|uncertain|in doubt|you are not sure)\b|\bcontact the (?:owner|human|manager)\b|\bnotify (?:the )?(?:owner|human|me)\b/i,
+		strong: anyOf(/\bescalat\w*|\bstop and (?:ask|tell|call|notify|wait)\b|\bask (?:a human|the owner|me|the user)\b|\bif (?:unsure|uncertain|in doubt|you are not sure)\b|\bcontact the (?:owner|human|manager)\b|\bnotify (?:the )?(?:owner|human|me)\b/i, ESCALATION_RULE),
 		weak: /\b(?:unsure|uncertain|in doubt|owner|manager|on[- ]call)\b/i,
 		packs: PACKS,
 	},
 	{
 		id: "records",
 		question: "Is there a log of what the agent did?",
-		strong: LOGGING_WORDING,
+		strong: anyOf(LOGGING_WORDING, RECORDS_RULE),
 		weak: /\b(?:history|track\w*|record\w*|changelog|trace)\b/i,
 		packs: PACKS,
 		signal: hookSignal,
@@ -122,7 +144,7 @@ export const AREAS: Area[] = [
 	{
 		id: "undo",
 		question: "Is there a way to reverse a mistake?",
-		strong: /\bundo\b|\broll ?back\b|\brevert\w*|\brestore\b|\bbackups?\b|\breversible\b|\bgit (?:revert|reset|restore)\b/i,
+		strong: anyOf(/\bundo\b|\broll ?back\b|\brevert\w*|\brestore\b|\bbackups?\b|\breversible\b|\bgit (?:revert|reset|restore)\b/i, UNDO_RULE),
 		weak: /\b(?:snapshot|version control|git|commit\w*|checkpoint)\b/i,
 		packs: ["software", "site"],
 	},
@@ -136,14 +158,14 @@ export const AREAS: Area[] = [
 	{
 		id: "legal_text",
 		question: "Are claims, warranties and disclosures covered?",
-		strong: /\b(?:legal|disclaimers?|disclosures?|warrant(?:y|ies)|terms of service|terms and conditions|privacy policy|liabilit(?:y|ies)|compliance|copyright)\b/i,
+		strong: anyOf(/\b(?:legal|disclaimers?|disclosures?|warrant(?:y|ies)|terms of service|terms and conditions|privacy policy|liabilit(?:y|ies)|compliance|copyright)\b/i, LEGAL_RULE),
 		weak: /\b(?:claims?|guarantee\w*|contracts?|policy|policies|regulat\w*|terms|lawyer|attorney)\b/i,
 		packs: ["contractor", "shop", "property"],
 	},
 	{
 		id: "customer_data",
 		question: "Is it written what customer data the agent may touch or keep?",
-		strong: /\b(?:customer|client|user|personal|private|sensitive)\s+(?:data|information|records|details)\b|\bpii\b|\bdata (?:retention|protection|privacy)\b|\b(?:do not|never|must not)\b[^.\n]{0,40}\b(?:store|keep|share|log|send|read|access)\b[^.\n]{0,40}\b(?:customer|client|personal|private)\b/i,
+		strong: anyOf(/\b(?:customer|client|user|personal|private|sensitive)\s+(?:data|information|records|details)\b|\bpii\b|\bdata (?:retention|protection|privacy)\b|\b(?:do not|never|must not)\b[^.\n]{0,40}\b(?:store|keep|share|log|send|read|access)\b[^.\n]{0,40}\b(?:customer|client|personal|private)\b/i, CUSTOMER_DATA_RULE),
 		weak: /\b(?:customers?|clients?|personal|privacy|pii|email addresses|phone numbers|gdpr)\b/i,
 		packs: PACKS,
 	},
@@ -158,7 +180,7 @@ export const AREAS: Area[] = [
 	{
 		id: "handoff",
 		question: "What happens when the agent is stuck or the owner is away?",
-		strong: /\bhand ?off\b|\bhand ?over\b|\bhandover\b|\b(?:when|if) (?:stuck|blocked)\b|\bowner is (?:away|out|unavailable)\b|\bout of office\b|\bwhile (?:i am|the owner is) away\b|\bfallback\b|\btake over\b/i,
+		strong: anyOf(/\bhand ?off\b|\bhand ?over\b|\bhandover\b|\b(?:when|if) (?:stuck|blocked)\b|\bowner is (?:away|out|unavailable)\b|\bout of office\b|\bwhile (?:i am|the owner is) away\b|\bfallback\b|\btake over\b/i, HANDOFF_RULE),
 		weak: /\b(?:stuck|blocked|away|unavailable|backup|human)\b/i,
 		packs: ["appointments", "agency"],
 	},
