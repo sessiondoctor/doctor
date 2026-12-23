@@ -35,7 +35,7 @@
 		"config-scanner",
 		"privacy"
 	],
-	"author": "Tranzium Inc <hello@sessiondoctor.com>",
+	"author": "Devan Penner-Woelk <hello@sessiondoctor.com>",
 	"mcpName": "io.github.tranzium/sessiondoctor",
 	"publishConfig": {
 		"access": "public"

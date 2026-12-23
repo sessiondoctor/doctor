@@ -35,7 +35,7 @@ Rename steps if ever needed: change `PRODUCT` and `NAME` in `src/identity.ts`; s
 
 ## License: Apache-2.0 (applied)
 
-Applied: `LICENSE` is the unmodified canonical Apache License 2.0 text (no appendix boilerplate filled in, no headers added to source files). Copyright holder for any future NOTICE: Tranzium Inc, 2026. Done: `package.json` `"license": "Apache-2.0"` and `LICENSE` in `files`; README `## License` section; `src/package.test.ts` asserts the license field and the file. `server.json` needs nothing (the registry schema has no license field). Remaining optional items:
+Applied: `LICENSE` is the unmodified canonical Apache License 2.0 text (no appendix boilerplate filled in, no headers added to source files). Copyright holder for any future NOTICE: Devan Penner-Woelk, 2026. Done: `package.json` `"license": "Apache-2.0"` and `LICENSE` in `files`; README `## License` section; `src/package.test.ts` asserts the license field and the file. `server.json` needs nothing (the registry schema has no license field). Remaining optional items:
 
 - README badge line (optional): `[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)`.
 - Optional NOTICE file (Apache-2.0 allows one; not required).
