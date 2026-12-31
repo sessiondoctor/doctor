@@ -2,7 +2,7 @@
 
 For Devan. Prepared 2026-12-23, updated 2026-12-31. All of it is free.
 
-State on 2026-12-31: steps 1, 2 and 3 done. Step 4 submitted, not merged yet. Step 5 blocked for now. Step 6 done, except the topics. Step 7 done; the quality score is being calculated.
+State on 2026-12-31: steps 1, 2 and 3 done. Step 4 submitted, not merged yet. Step 5 blocked for now. Step 6 done. Step 7 done: Glama quality A, 3.9 of 5.
 
 ## 1. Publish version 0.2.3 on npm
 
@@ -87,7 +87,7 @@ One entry at a time. The list is selective, so no answer is normal. Read the las
 
 ## 6. GitHub organization
 
-Done 2026-12-31, except the topics: GitHub showed none on the `doctor` repository when checked that day.
+Done 2026-12-31.
 
 https://github.com/organizations/sessiondoctor/settings/profile
 
@@ -98,13 +98,13 @@ On the page of the `doctor` repository, press the gear next to "About":
 
 - Description: `Local MCP server that scans an AI agent setup folder for seven safety gaps. Reads files, sends nothing.`
 - Website: `https://sessiondoctor.com`
-- Topics: `mcp`, `mcp-server`, `claude-code`, `ai-agents`, `security`, `linter`
+- Topics (type them one at a time; pasting the whole list does not work): `mcp`, `mcp-server`, `claude-code`, `ai-agents`, `security`, `linter`
 
 Your own profile, https://github.com/settings/profile: set URL to `https://sessiondoctor.com`.
 
 ## 7. Glama release (for the quality score)
 
-Done 2026-12-31. The Glama page then showed "Deploy Server", one tool, and for quality "Score is being calculated."
+Done 2026-12-31. Glama then graded quality A, 3.9 of 5.
 
 Glama grades quality only after it has built and started the server. It calls that a release. It is not a GitHub release and not an npm version. Push local main first.
 
