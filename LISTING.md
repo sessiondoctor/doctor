@@ -33,12 +33,10 @@ Rename steps if ever needed: change `PRODUCT` and `NAME` in `src/identity.ts`; s
 - Registry manifest: `server.json` checked offline against the schema fetched from https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json (required fields, max lengths, name pattern, no extra fields). Not a full JSON Schema run (no validator installed; bun only). Description is 96 characters (limit 100). `runtimeHint` "npx" is in the schema examples. No environment variables or arguments are needed, so none are declared.
 - Not done: npm provenance, SHA-256 of the tarball for release notes (compute after the real pack).
 
-## License: Apache-2.0 (applied)
+## License: PolyForm Shield 1.0.0 (applied)
 
-Applied: `LICENSE` is the unmodified canonical Apache License 2.0 text (no appendix boilerplate filled in, no headers added to source files). Copyright holder for any future NOTICE: Devan Penner-Woelk, 2026. Done: `package.json` `"license": "Apache-2.0"` and `LICENSE` in `files`; README `## License` section; `src/package.test.ts` asserts the license field and the file. `server.json` needs nothing (the registry schema has no license field). Remaining optional items:
+Applied: `LICENSE` is the PolyForm Shield License 1.0.0 text, with the line `Required Notice: Copyright Devan Penner-Woelk (https://sessiondoctor.com)` on top (no headers added to source files). It is source-available, not open source: never call it open source. Done: `package.json` `"license": "PolyForm-Shield-1.0.0"` and `LICENSE` in `files`; README `## License` section; `src/package.test.ts` asserts the license field and the file. `server.json` needs nothing (the registry schema has no license field). Remaining optional items:
 
-- README badge line (optional): `[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)`.
-- Optional NOTICE file (Apache-2.0 allows one; not required).
 - Check dependency licenses (the SDK is MIT per its package.json; zod, bun-types, typescript not checked). Only the SDK and zod are inlined in the shipped bundle.
 
 ## Listing copy
@@ -78,7 +76,7 @@ Check wording before the first publish: registry metadata is immutable per versi
 ### Per directory fields
 
 1. Official MCP Registry (priority 1). No form. Needs: published npm package, `server.json` (done), `mcpName` in package.json (done), GitHub login as tranzium. Fields: name `io.github.tranzium/sessiondoctor`, description (short, above), repository, version, package entry. Immutable per version.
-2. Glama (priority 2). Form at glama.ai/mcp/servers, "Add MCP Server": repository URL https://github.com/sessiondoctor/doctor, name, short description (above). The repo needs a recognized license (Apache-2.0, done), a README (done), and `glama.json` in the root (schema contents unverified: fetch the current format from glama.ai before adding; typically maintainer GitHub usernames). Glama builds from a Dockerfile or infers one; no Dockerfile was made. Scans: license, security, health, tool quality; the annotations help the tool score.
+2. Glama (priority 2). Form at glama.ai/mcp/servers, "Add MCP Server": repository URL https://github.com/sessiondoctor/doctor, name, short description (above). The repo needs a recognized license (ours is PolyForm Shield 1.0.0; Glama graded it F on 2026-12-31), a README (done), and `glama.json` in the root (schema contents unverified: fetch the current format from glama.ai before adding; typically maintainer GitHub usernames). Glama builds from a Dockerfile or infers one; no Dockerfile was made. Scans: license, security, health, tool quality; the annotations help the tool score.
 3. awesome-mcp-servers (priority 3, after Glama). Pull request against github.com/punkpeye/awesome-mcp-servers. One line under the Security category, alphabetical, with the legend icons the list uses (copy them from neighbouring entries; not typed here to keep this file ASCII). Line text: `[sessiondoctor/doctor](https://github.com/sessiondoctor/doctor) - Local MCP server that scans an agent setup folder for seven safety gaps. Reads files, sends nothing.`
    PR title: `Add sessiondoctor`. PR body:
    > Adds sessiondoctor: a local stdio MCP server with one read-only tool that scans an agent setup folder for secrets, hidden characters, unpinned MCP servers, wildcard permissions, unapproved outbound actions, and missing safe-default and records wording. No network, no telemetry.
@@ -91,7 +89,7 @@ Check wording before the first publish: registry metadata is immutable per versi
 
 ## Pre-publish checklist (in order)
 
-- [x] License chosen and applied: Apache-2.0 (Glama and the plugin route need it)
+- [x] License chosen and applied: PolyForm Shield 1.0.0 (Glama and the plugin route need a license)
 - [ ] npm scope @tranzium confirmed (npm website or `npm access`; owner) - still open; also confirm @sessiondoctor/sessiondoctor is free on npm
 - [x] Product name chosen: SessionDoctor (trademark search not done; owner decision whether it blocks publishing)
 - [ ] https://sessiondoctor.com is live (homepage and websiteUrl)

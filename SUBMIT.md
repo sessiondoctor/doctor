@@ -2,7 +2,7 @@
 
 For Devan. Prepared 2026-12-23, updated 2026-12-31. All of it is free.
 
-State on 2026-12-31: steps 1, 2 and 3 done. Step 4 submitted, not merged yet. Step 5 blocked for now. Step 6 done, except the topics. Step 7 is next.
+State on 2026-12-31: steps 1, 2 and 3 done. Step 4 submitted, not merged yet. Step 5 blocked for now. Step 6 done, except the topics. Step 7 done; the quality score is being calculated.
 
 ## 1. Publish version 0.2.3 on npm
 
@@ -104,6 +104,8 @@ Your own profile, https://github.com/settings/profile: set URL to `https://sessi
 
 ## 7. Glama release (for the quality score)
 
+Done 2026-12-31. The Glama page then showed "Deploy Server", one tool, and for quality "Score is being calculated."
+
 Glama grades quality only after it has built and started the server. It calls that a release. It is not a GitHub release and not an npm version. Push local main first.
 
 1. Open https://glama.ai/mcp/servers/sessiondoctor/doctor/admin/dockerfile, signed in with GitHub as `tranzium`.
@@ -123,7 +125,7 @@ Glama grades quality only after it has built and started the server. It calls th
 
 Check: https://glama.ai/mcp/servers/sessiondoctor/doctor no longer says that there is no deployable release, and quality has a grade.
 
-License: Glama grades ours F (seen 2026-12-31), and its FAQ says servers without a recognized license cannot be deployed. So it may refuse this release. The SPDX id it asks for is already in `package.json`. If it refuses, ask Glama to recognize `PolyForm-Shield-1.0.0`. Do not change the license for it.
+License: Glama grades ours F (seen 2026-12-31), and its FAQ says servers without a recognized license cannot be deployed. It accepted this release anyway. The F is still there. The SPDX id it asks for is already in `package.json`. To get the F removed, ask Glama to recognize `PolyForm-Shield-1.0.0`. Do not change the license for it.
 
 Badge: not in README.md for now, because it shows that F. If you want it later, put this line under "On Glama":
 
