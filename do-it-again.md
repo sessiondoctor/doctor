@@ -107,3 +107,14 @@ Regenerate when the interview changes its rule wording:
 2. For each pack, gap and question id in `GAPS_OF`, compile with each option value of the question (blank and a sample value for text and number questions, alone and with the detail answers filled), keep rules whose id is in `rulesOf(pack, question)`.
 3. Dedupe by gap and sentence, collect the packs, write `[{ gap, packs, sentence }]` as JSON with tabs and CRLF.
 4. `bun test`. A sentence that is not found means widen the matching word list in `src/coverage.ts` (stems and phrases, never a copy of the sentence) and add a rewording to the tests.
+
+## Glama build values (fix/glama-listing, 2026-12-31)
+
+Values and clicks: SUBMIT.md, step 7. No Dockerfile in the repo: the Glama admin page takes fields and makes its own.
+
+Tested in a fresh clone in a scratch folder:
+1. `bun install --frozen-lockfile`, `bun run build` with bun 1.4.2.
+2. `node dist/server.js` on Node 24.24.0 and 26.15.1 (Windows), with the SDK client: initialize, tools/list, one `doctor` call on a folder with an unpinned server.
+3. The same calls on Node 24.24.0 through `mcp-proxy` 6.11.9, which Glama images use.
+
+All passed. Not tested: the Linux image and `npm install -g bun@1.4.2` (no Docker here). The Deploy test on Glama covers both.

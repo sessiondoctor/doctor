@@ -49,6 +49,10 @@ VS Code (`.vscode/mcp.json`):
 
 Then ask the agent to run the `doctor` tool with a directory path.
 
+## On Glama
+
+To look at the tool in a directory first, see [SessionDoctor on Glama](https://glama.ai/mcp/servers/sessiondoctor/doctor). The page shows this README, maintenance information and similar servers. To scan your own folder, install the tool on your machine with the commands above.
+
 ## From source
 
 ```
