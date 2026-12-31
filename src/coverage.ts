@@ -226,7 +226,7 @@ export const reviewCoverage = (files: FileEntry[], areas: Area[] = AREAS): Cover
 export const NOTHING_TO_REVIEW = "Nothing to review here: no instruction files were found in the scanned directory. Add a CLAUDE.md or AGENTS.md and run again."
 
 export const GATE_NOTE =
-	"What a hosted gate adds (optional): the rules above are words in files, and an agent can ignore or rewrite them. A hosted gate would ask for approval on your phone before an action runs, keep receipts the agent cannot edit, and produce a client-ready rulebook. It is not available yet and no date is promised. Nothing in this report needs it, and there is no sign-up."
+	"What the hosted workspace adds (optional, free): the rules above are words in files, and an agent can ignore or rewrite them. With the hosted MCP an agent can ask for a decision before it acts, you approve on a web page, and a cleared change gets a signed receipt. It is dry-run only, and it does not stop an agent that does not ask. Nothing in this report needs it."
 
 const GROUPS: { status: GapStatus; title: string }[] = [
 	{ status: "not found", title: "Not found" },

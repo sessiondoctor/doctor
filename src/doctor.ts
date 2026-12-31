@@ -9,7 +9,7 @@ import { checkPermissions } from "./checks/permissions"
 import { checkRecords } from "./checks/records"
 import { checkSecrets } from "./checks/secrets"
 import { coverageLines, reviewCoverage } from "./coverage"
-import { PRODUCT } from "./identity"
+import { FEEDBACK_URL, PRODUCT } from "./identity"
 import type { FileEntry, Finding, Report, Severity } from "./types"
 import { collectFiles } from "./walk"
 
@@ -90,6 +90,7 @@ export const formatMarkdown = (r: Report): string => {
 	L.push(...coverageLines(r.gaps))
 	L.push("## Checked", "", ...r.checked.map((c) => `- ${c}`), "")
 	L.push("## Not checked", "", ...r.notChecked.map((c) => `- ${c}`), "")
+	L.push(`Missing a rule, or a wrong finding? Tell us: ${FEEDBACK_URL} (public page: leave out private names and paths)`, "")
 	L.push("An empty report is not proof of safety. This tool reads files locally, sends nothing anywhere, and checks only what is listed above.")
 	return asciiOnly(L.join("\n")) + "\n"
 }

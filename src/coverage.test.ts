@@ -253,6 +253,8 @@ describe("report and json", () => {
 		expect(at("### Not found")).toBeLessThan(at("### Unclear"))
 		expect(at("### Unclear")).toBeLessThan(at("### Words found"))
 		expect(out).toContain(GATE_NOTE)
+		expect(GATE_NOTE).not.toContain("not available")
+		expect(out.trimEnd().split("\n").slice(-3)[0]).toContain("https://github.com/sessiondoctor/doctor/issues/new")
 		expect(out).toContain("https://sessiondoctor.com/\n")
 		expect(out).toContain("Interview for all not found and unclear areas: https://sessiondoctor.com/interview/?gaps=")
 	})
